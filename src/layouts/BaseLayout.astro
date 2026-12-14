@@ -22,9 +22,10 @@ interface Props {
 
 const {
   pageTitle,
-  description = "Carlos Rangel — Retro developer portfolio, projects, and technical blog built with Astro.",
+  description = "Fullstack Developer from Aguascalientes, Mexico. Building enterprise applications, AI integrations, and web projects with JavaScript, React, and TypeScript.",
 } = Astro.props;
 
+const fullTitle = `${pageTitle} — Carlos Rangel Dev`;
 const lineNumbers = Array.from({ length: 240 }, (_, i) => i + 1);
 ---
 
@@ -32,12 +33,19 @@ const lineNumbers = Array.from({ length: 240 }, (_, i) => i + 1);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#11131C" />
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Carlos Rangel Dev" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <title>{pageTitle} — Carlos Rangel Dev</title>
+    <title>{fullTitle}</title>
     <ViewTransitions />
   </head>
   <body>
