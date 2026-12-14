@@ -1,33 +1,42 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeTitle from "../../components/CodeTitle.astro";
+
 const allPosts = await getCollection("posts");
-const tags = [...new Set(allPosts.map((post) => post.data.tags).flat())];
-const pageTitle = "Tag Index";
+const tagCounts = new Map<string, number>();
+
+for (const post of allPosts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+  }
+}
+
+const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
 ---
-<BaseLayout pageTitle={pageTitle}>
-  <div class="tags">
-    {tags.map((tag) => (
-      <p class="tag"><a href={`/tags/${tag}`}>{tag}</a></p>
-    ))}
-  </div>
+
+<BaseLayout
+  pageTitle="_tags"
+  description="Browse all blog post tags on Carlos Rangel Dev."
+>
+  <section class="page-intro">
+    <CodeTitle>tags</CodeTitle>
+    <p>...Browse blog posts filtered by topic and technology.</p>
+  </section>
+
+  <section class="tags-page">
+    <div class="tags-cloud">
+      {
+        sortedTags.map(([tag, count]) => (
+          <a class="retro-tag" href={`/tags/${tag}/`}>
+            #{tag}
+            <span class="tag-count">({count})</span>
+          </a>
+        ))
+      }
+    </div>
+    <div class="section-cta">
+      <a class="outline-link secondary" href="/blog/">{"{all_posts}"}</a>
+    </div>
+  </section>
 </BaseLayout>
-<style>
-  a {
-    color: #00539F;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    margin: 0.25em;
-    border: dotted 1px #a1a1a1;
-    border-radius: .5em;
-    padding: .5em 1em;
-    font-size: 1.15em;
-    background-color: #F8FCFD;
-  }
-</style>

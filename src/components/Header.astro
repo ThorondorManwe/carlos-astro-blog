@@ -1,14 +1,22 @@
 ---
-import Hamburger from './Hamburger.astro';
-import Navigation from './Navigation.astro';
-import ThemeIcon from './ThemeIcon.astro';
+import Navigation from "./Navigation.astro";
 ---
+
 <header>
-  <nav>
-    <div class="header-head">
-      <Hamburger />
-      <ThemeIcon />
-    </div>
+  <a class="logo" href="/" aria-label="Carlos Rangel home">
+    <span class="logo-main">// carlos</span>
+    <span class="logo-sub">web_dev</span>
+  </a>
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Toggle navigation"
+    aria-expanded="false"
+    aria-controls="mobile-nav"
+  >
+    ☰
+  </button>
+  <div id="mobile-nav" class="navigation">
     <Navigation />
-  </nav>
+  </div>
 </header>

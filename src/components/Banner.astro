@@ -1,0 +1,18 @@
+---
+interface Props {
+  second?: boolean;
+}
+
+const { second = false } = Astro.props;
+---
+
+<div
+  role="img"
+  aria-label={
+    second
+      ? "Carlos Rangel coding at a dual-monitor dark developer workstation"
+      : "Carlos Rangel at his software engineering desk with dual VS Code monitors"
+  }
+  class={`photo-banner ${second ? "second" : ""}`.trim()}
+>
+</div>

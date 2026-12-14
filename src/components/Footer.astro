@@ -1,17 +1,30 @@
 ---
-import Social from "../components/Social.astro";
+import Navigation from "./Navigation.astro";
+import CyberDivider from "./CyberDivider.astro";
+import { socials } from "../data/site";
+
+const year = new Date().getFullYear();
 ---
 
-<style>
-  footer {
-    display: flex;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-</style>
-
-<footer>
-  <Social platform="twitter" username="CarlosRanghul" />
-  <Social platform="github" username="ThorondorManwe" />
-  <Social platform="facebook" username="ranghulcarlos" />
+<footer class="site-footer">
+  <CyberDivider variant="ticks" />
+  <div class="footer-inner">
+    <Navigation footer />
+    <div class="socials">
+      {
+        socials.map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.label}
+            title={item.label}
+          >
+            {item.symbol}
+          </a>
+        ))
+      }
+    </div>
+    <p>Copyright © {year} Carlos Rangel Dev</p>
+  </div>
 </footer>

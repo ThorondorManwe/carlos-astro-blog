@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CodeTitle from "../components/CodeTitle.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Banner from "../components/Banner.astro";
+import ValueGrid from "../components/ValueGrid.astro";
+import ContactSection from "../components/ContactSection.astro";
+import {
+  cvUrl,
+  experienceList,
+  pageIntro,
+  resumeSkills,
+} from "../data/site";
+---
+
+<BaseLayout
+  pageTitle="_resume"
+  description="Resume, experience, and technical skills of Carlos Rangel."
+>
+  <section class="page-intro">
+    <CodeTitle>resume</CodeTitle>
+    <p>{pageIntro} My current projects, Digital Invitations and Huellita, are
+      both in development. They extend my experience with React, TypeScript,
+      PostgreSQL, and Docker through personal and collaborative work.</p>
+    <div class="page-intro-actions">
+      <a
+        class="outline-link"
+        href={cvUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {"{download_cv ↗}"}
+      </a>
+    </div>
+  </section>
+
+  <Banner />
+
+  <section class="resume-section">
+    <SectionHeading name="experience" />
+    <div class="service-table">
+      {
+        experienceList.map((item) => (
+          <article>
+            <div class="table-title">
+              <span>
+                {`{ ${item.start}`}
+                <br />
+                {`${item.end} }`}
+              </span>
+              <h3>
+                &lt; <em>{item.company}</em> &gt;
+              </h3>
+            </div>
+            <div>
+              <h4>// {item.role}</h4>
+              <p>{item.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <ValueGrid
+    heading="skills"
+    introText="...Technologies from my professional work, alongside tools I use in personal and collaborative projects."
+    items={resumeSkills}
+  />
+
+  <Banner second />
+  <ContactSection />
+</BaseLayout>

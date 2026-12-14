@@ -1,10 +1,9 @@
 ---
 import { getCollection } from "astro:content";
-import MarkdownPostLayout from "../../layouts/MarkdownProjectLayout.astro";
+import MarkdownProjectLayout from "../../layouts/MarkdownProjectLayout.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
-  console.log(projects);
   return projects.map((entry) => ({
     params: { slug: entry.slug },
     props: { entry },
@@ -15,6 +14,6 @@ const { entry } = Astro.props;
 const { Content } = await entry.render();
 ---
 
-<MarkdownPostLayout frontmatter={entry.data}>
+<MarkdownProjectLayout frontmatter={entry.data} slug={entry.slug}>
   <Content />
-</MarkdownPostLayout>
+</MarkdownProjectLayout>

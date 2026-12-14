@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 230" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="130" y1="0" x2="130" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#121729"/>
+      <stop offset=".6" stop-color="#393956"/>
+      <stop offset="1" stop-color="#20505c"/>
+    </linearGradient>
+    <radialGradient id="haze" cx="0" cy="0" r="1" gradientTransform="translate(142 118) rotate(90) scale(126 138)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9991ba" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#9991ba" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="street" x1="130" y1="176" x2="130" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63748d"/>
+      <stop offset="1" stop-color="#172e43"/>
+    </linearGradient>
+    <pattern id="windows" width="13" height="17" patternUnits="userSpaceOnUse">
+      <path d="M4 5h3m-3 3h3" stroke="#7797a7" stroke-width="1.5" opacity=".65"/>
+    </pattern>
+    <filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0h260v230H0z"/>
+  <path fill="url(#haze)" d="M0 0h260v230H0z"/>
+
+  <!-- Sparse orbital lights keep the space around the face uncluttered. -->
+  <g fill="#b3bed4" opacity=".65">
+    <circle cx="66" cy="34" r=".8"/>
+    <circle cx="96" cy="22" r=".7"/>
+    <circle cx="176" cy="30" r=".8"/>
+    <circle cx="215" cy="40" r=".6"/>
+    <circle cx="38" cy="53" r=".7"/>
+  </g>
+  <path d="M47 43c39-22 99-24 157-3" stroke="#9a99ff" stroke-opacity=".3"/>
+  <path d="m181 38 12 2-5 2-8-1z" fill="#b2e3e9"/>
+  <path d="m194 40 16 3" stroke="#7e9fae" stroke-opacity=".4"/>
+
+  <!-- Distant city silhouettes, softer and lighter than the foreground. -->
+  <path d="M0 135V99h15V83h13v50h10V111h16v29h11v-30h12v-9h13v42h13v-25h16v28h18v-26h14v-16h14v36h12v-28h18V90h12v49h12v-34h18v29h14v-20h19v66H0z" fill="#40465e"/>
+  <path d="M11 113h13m30 14h10m120-16h10m35 12h17" stroke="#92a2b8" stroke-opacity=".5"/>
+
+  <!-- Outlined towers frame the portrait rather than crossing the face. -->
+  <g stroke="#101725" stroke-width="2" stroke-linejoin="round">
+    <path d="M-6 83h31v115H-6z" fill="#202b3e"/>
+    <path d="M22 196V68l17-10 17 10v128z" fill="#263047"/>
+    <path d="M22 68h34M39 58V38"/>
+    <path d="M49 197V116h26v-10h15v91z" fill="#2d354c"/>
+    <path d="M195 199V63l21-13 22 13v136z" fill="#232d43"/>
+    <path d="M195 63h43M216 50V28"/>
+    <path d="M234 91h32v111h-32z" fill="#19283a"/>
+  </g>
+  <g fill="url(#windows)">
+    <path d="M0 91h19v94H0zM29 78h20v106H29zM56 125h26v62H56z"/>
+    <path d="M202 74h29v111h-29zM241 103h19v84h-19z"/>
+  </g>
+
+  <!-- Neon signage and architectural edges. -->
+  <g stroke="#29c3df" stroke-width="3" opacity=".45" filter="url(#neon)">
+    <path d="M25 76v77M199 70v93M6 106h12M241 117h18"/>
+  </g>
+  <g stroke="#75d6de" stroke-width="1.4">
+    <path d="M25 76v77M199 70v93M6 106h12M241 117h18"/>
+  </g>
+  <path d="M33 45v7" stroke="#b0a2ed" stroke-width="1.5"/>
+  <circle cx="216" cy="29" r="1.5" fill="#b7a6f7"/>
+  <rect x="47" y="97" width="15" height="43" rx="2" fill="#171d32" stroke="#9a99ff" stroke-width="1.5"/>
+  <g stroke="#b6a3ee" stroke-width="1.3" stroke-linecap="round">
+    <path d="M52 105h5m-5 4h5m-3-6v9M52 118h5l-5 7h5M52 132h5"/>
+  </g>
+  <rect x="222" y="122" width="24" height="11" rx="1" fill="#15283d" stroke="#5fcbd8"/>
+  <path d="M227 127h4m3 0h7" stroke="#86dce0" stroke-width="1.4"/>
+
+  <!-- Haze and a receding street outline the dark clothing. -->
+  <path d="M0 178c65-12 194-15 260-2v54H0z" fill="url(#street)"/>
+  <path d="M0 185c75-11 188-11 260-2" stroke="#a3afc6" stroke-opacity=".4"/>
+  <path d="m0 226 110-49m150 48-99-48" stroke="#66b7c9" stroke-opacity=".6"/>
+  <path d="M0 207h260M0 222h260" stroke="#65839b" stroke-opacity=".35"/>
+  <path d="M15 163h20v25H15zM228 168h25v21h-25z" fill="#1b2a3e" stroke="#111b2a" stroke-width="2"/>
+  <path d="M19 170h12m201 5h17" stroke="#8d8fd1" stroke-width="1.5"/>
+</svg>

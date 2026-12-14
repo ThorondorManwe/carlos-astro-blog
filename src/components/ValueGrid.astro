@@ -1,0 +1,32 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+
+interface GridItem {
+  symbol: string;
+  name: string;
+  copy: string;
+}
+
+interface Props {
+  heading: string;
+  introText?: string;
+  items: GridItem[];
+}
+
+const { heading, introText, items } = Astro.props;
+---
+
+<section class="values">
+  <SectionHeading name={heading} text={introText} />
+  <div class="value-grid">
+    {
+      items.map((item) => (
+        <article>
+          <div class="symbol">{item.symbol}</div>
+          <h3>_{item.name}</h3>
+          <p>{item.copy}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

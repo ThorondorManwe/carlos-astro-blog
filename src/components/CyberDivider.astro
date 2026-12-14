@@ -1,0 +1,60 @@
+---
+interface Props {
+  variant?: "module" | "ticks";
+  label?: string;
+}
+
+const { variant = "module", label = "SYSTEM.MODULE" } = Astro.props;
+---
+
+{
+  variant === "ticks" ? (
+    <div class="cyber-ticks" aria-hidden="true">
+      <span class="tick-left" />
+      <span class="tick-center" />
+      <span class="tick-right" />
+    </div>
+  ) : (
+    <div class="cyber-divider" aria-hidden="true">
+      <div class="cyber-divider-meta">
+        <svg
+          class="cyber-barcode"
+          viewBox="0 0 46 10"
+          width="46"
+          height="10"
+          fill="currentColor"
+          focusable="false"
+        >
+          <rect x="0" y="0" width="2" height="10" />
+          <rect x="4" y="0" width="1" height="10" />
+          <rect x="7" y="0" width="3" height="10" />
+          <rect x="12" y="0" width="1" height="10" />
+          <rect x="15" y="0" width="2" height="10" />
+          <rect x="19" y="0" width="1" height="10" />
+          <rect x="22" y="0" width="1" height="10" />
+          <rect x="25" y="0" width="3" height="10" />
+          <rect x="30" y="0" width="1" height="10" />
+          <rect x="33" y="0" width="2" height="10" />
+          <rect x="37" y="0" width="1" height="10" />
+          <rect x="40" y="0" width="2" height="10" />
+          <rect x="44" y="0" width="2" height="10" />
+        </svg>
+        <span class="cyber-divider-label">/// {label}</span>
+      </div>
+      <svg
+        class="cyber-divider-line"
+        viewBox="0 0 1200 16"
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <polyline
+          points="0,2 260,2 276,14 924,14 940,2 1200,2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          vector-effect="non-scaling-stroke"
+        />
+      </svg>
+    </div>
+  )
+}

@@ -1,0 +1,9 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import ContactForm from "./ContactForm.jsx";
+---
+
+<section class="contact-section">
+  <SectionHeading name="contact_me" symbol="{*}" divider="ticks" />
+  <ContactForm client:load />
+</section>

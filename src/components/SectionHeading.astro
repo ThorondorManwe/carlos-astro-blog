@@ -1,0 +1,31 @@
+---
+import { intro as defaultIntro } from "../data/site";
+import CyberDivider from "./CyberDivider.astro";
+
+interface Props {
+  name: string;
+  symbol?: string;
+  text?: string;
+  divider?: "module" | "ticks" | "none";
+}
+
+const {
+  name,
+  symbol,
+  text = defaultIntro,
+  divider = "module",
+} = Astro.props;
+
+const moduleLabel = `${name.replace(/\s+/g, "_").toUpperCase()}.MODULE`;
+---
+
+<div class="section-heading">
+  {
+    divider !== "none" && (
+      <CyberDivider variant={divider} label={moduleLabel} />
+    )
+  }
+  {symbol && <div class="symbol">{symbol}</div>}
+  <h2>{`<${name}>`}</h2>
+  {text && <p>{text}</p>}
+</div>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CodeTitle from "../components/CodeTitle.astro";
+import ContactForm from "../components/ContactForm.jsx";
+import { identity, pageIntro } from "../data/site";
+
+const contactDetails = [
+  { label: "PHONE", text: "Available on request", href: null },
+  { label: "EMAIL", text: "charlesleimaginant@gmail.com", href: "mailto:charlesleimaginant@gmail.com" },
+  { label: "ADDRESS", text: identity.location, href: null },
+];
+---
+
+<BaseLayout
+  pageTitle="_contact"
+  description="Contact Carlos Rangel, a Fullstack Developer in Aguascalientes, Mexico, open to international remote roles or hybrid opportunities in Mexico."
+>
+  <section class="page-intro">
+    <CodeTitle>contact</CodeTitle>
+    <p>{pageIntro}</p>
+  </section>
+
+  <section class="standalone-contact">
+    <ContactForm client:load />
+  </section>
+
+  <section class="contact-details">
+    {
+      contactDetails.map((item) => (
+        <div>
+          <h2>{`{${item.label}}`}</h2>
+          {item.href ? <a href={item.href}>{item.text}</a> : <p>{item.text}</p>}
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>

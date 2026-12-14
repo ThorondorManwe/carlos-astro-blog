@@ -1,0 +1,14 @@
+---
+interface Props {
+  as?: "h1" | "h2" | "h3";
+  class?: string;
+}
+
+const { as: Tag = "h1", class: className = "" } = Astro.props;
+---
+
+<Tag class={`code-title ${className}`.trim()}>
+  <span>{'{"'}</span>
+  <em><slot /></em>
+  <span>{'"}'}</span>
+</Tag>

@@ -1,22 +1,22 @@
 ---
 layout: ../../layouts/BlogLayout.astro
-title: 'Prep 2024'
+title: 'PREP 2024'
 pubDate: 2024-09-01
-description: 'My first job as a Front-End Developer.'
+description: 'Frontend contributions to the preliminary electoral results platform at Instituto Estatal Electoral de Aguascalientes.'
 author: 'Carlos Rangel'
 jobplace: 'Instituto Estatal Electoral de Aguascalientes'
 image:
     url: 'https://micaminodev.com/wp-content/uploads/Prep_2024_portada.webp'
     alt: 'Programa de Resultados Electorales Preliminares 2024.'
 ---
-This was my first official job as a web developer. To this day I am very grateful to the State Electoral Institute of Aguascalientes for giving me the opportunity to test my skills, improve my knowledge, learn new technologies such as Next.js and meet great professionals who would later become friends.
+From February to July 2024, I worked as a Frontend Developer at Instituto Estatal Electoral de Aguascalientes. I developed responsive interfaces with React, Next.js, and Tailwind CSS, gaining professional experience with dynamic components and data fetching.
 
-In this project, the [Programa de Resultados Electorales Preliminares 2024](https://prep2024.ieeags.mx/ayuntamientos) or “PREP” I was supporting the person in charge of the Front End part of the application. When I arrived they told me that I had to learn Next.js to contribute to the project and since I only knew React at that time I had to delve into this framework.
+I contributed to the [Programa de Resultados Electorales Preliminares 2024](https://prep2024.ieeags.mx/ayuntamientos), or PREP, supporting the developer responsible for the application's frontend. Building on my React knowledge, I learned Next.js while contributing components to the results platform.
 
-Some of my responsibilities were:
+My contributions included:
 
-- Creation of components to use in the FrontEnd application
-- Implementation of components that integrate technologies such as jQuery to show the map of votes by district and municipality and
-- Creation of general use components such as a search bar and filters for selectors.
+- Building reusable frontend components for the results interface.
+- Integrating jQuery-based maps to display votes by district and municipality.
+- Creating search and selector filter components.
 
-They were interesting months of challenges in which I learned to consume data from the endpoints that the Django Backend gave us and we also had meetings with the mobile developers in charge of the application made with React Native.
+I consumed data from Django backend endpoints and coordinated with the team, including developers working on the React Native mobile application. My contribution focused on the web frontend, connecting interface components to the data supplied by the backend.

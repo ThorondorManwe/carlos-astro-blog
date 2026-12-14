@@ -1,59 +1,121 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const pageTitle = "About Me";
-
-const identity = {
-  firstName: "Carlos",
-  country: "México",
-  occupation: "Front-End Developer",
-  hobbies: ["playing videogames", "reading poetry", "judo", "gym"],
-};
-
-const skills = ["HTML", "CSS", "JavaScript", "React", "Next.js", "Python", "PHP", "Laravel", "SQL"];
-const learning = ["TypeScript", "Astro", "English", "Three.js"];
-
-const happy = true;
-const finished = true;
-const goal = 3;
+import CodeTitle from "../components/CodeTitle.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Banner from "../components/Banner.astro";
+import ValueGrid from "../components/ValueGrid.astro";
+import ContactSection from "../components/ContactSection.astro";
+import {
+  aboutLorem,
+  driveValues,
+  experienceHeadline,
+  identity,
+} from "../data/site";
 ---
 
-<BaseLayout pageTitle={pageTitle}>
-  <h2>...and my new Astro site!</h2>
+<BaseLayout
+  pageTitle="_about"
+  description="About Carlos Rangel — Fullstack Developer from Aguascalientes, Mexico, working on enterprise applications, AI integrations, and web projects."
+>
+  <section class="about-intro">
+    <CodeTitle>about_me</CodeTitle>
+    <h2>
+      {experienceHeadline};
+    </h2>
 
-  <p>
-    I am working through Astro's introductory tutorial. This is the second page
-    on my website, and it's the first one I built myself!
-  </p>
-  <p>
-    This site will update as I complete more of the tutorial, so keep checking
-    back and see how my journey is going!
-  </p>
+    <div class="about-bio-split">
+      <div class="about-bio-copy">
+        <p>{aboutLorem}</p>
+      </div>
+      <div class="about-doodle-wrap">
+        <a
+          class="css-peeps"
+          href="https://www.linkedin.com/in/carlos-rangel-dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Carlos Rangel doodle — visit LinkedIn profile"
+        ></a>
+        <span class="about-doodle-caption">// carlos_rangel.peep</span>
+      </div>
+    </div>
+  </section>
 
-  <p>Here are a few facts about me:</p>
-  <ul>
-    <li>My name is {identity.firstName}.</li>
-    <li>
-      I live in {identity.country} and I'm looking to work as a {
-        identity.occupation
-      }.
-    </li>
-    {
-      identity.hobbies.length >= 2 && (
-        <li>
-          Two of my hobbies are: {identity.hobbies[0]} and {identity.hobbies[1]}.
-        </li>
-      )
-    }
-  </ul>
-  <p>My skills are:</p>
-  <ul>
-    {skills.map((skill) => <li class="skill">{skill}</li>)}
-  </ul>
+  <section class="about-facts">
+    <SectionHeading
+      name="facts_about_me"
+      symbol="{/}"
+      text="...Here are a few facts about me, my skills, and what I am currently learning."
+    />
+    <div class="service-table">
+      <article>
+        <div class="table-title">
+          <span>{"{ 01 }"}</span>
+          <h3>&lt; <em>identity</em> &gt;</h3>
+        </div>
+        <div>
+          <h4>// QUICK FACTS</h4>
+          <ul class="facts-list">
+            <li>My name is {identity.firstName}.</li>
+            <li>
+              I live in {identity.location} ({identity.country}) and work as a
+              {identity.occupation}. I'm open to international remote roles or
+              hybrid opportunities in Mexico.
+            </li>
+            <li>
+              My hobbies are: {identity.hobbies.join(", ")}, and reading scary
+              books in my free time.
+            </li>
+            <li>
+              My educational background is in Mechatronics Engineering at
+              Universidad Politécnica de Aguascalientes.
+            </li>
+          </ul>
+          {
+            identity.happy && (
+              <p class="facts-note">// I keep learning through personal and collaborative projects!</p>
+            )
+          }
+        </div>
+      </article>
 
-  <p>I am currently learning:</p>
-  <ul>
-    {learning.map((subject) => <li class="skill">{subject}</li>)}
-  </ul>
+      <article>
+        <div class="table-title">
+          <span>{"{ 02 }"}</span>
+          <h3>&lt; <em>my_skills</em> &gt;</h3>
+        </div>
+        <div>
+          <h4>// STACK &amp; TECHNOLOGIES</h4>
+          <div class="retro-badges">
+            {
+              identity.skills.map((skill) => (
+                <span class="retro-badge">{skill}</span>
+              ))
+            }
+          </div>
+        </div>
+      </article>
 
-  {happy && <p>I am happy to be learning Astro!</p>}
+      <article>
+        <div class="table-title">
+          <span>{"{ 03 }"}</span>
+          <h3>&lt; <em>learning</em> &gt;</h3>
+        </div>
+        <div>
+          <h4>// CURRENTLY EXPLORING</h4>
+          <div class="retro-badges">
+            {
+              identity.learning.map((subject) => (
+                <span class="retro-badge learning">{subject}</span>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <Banner />
+  <ValueGrid heading="what drives my work" items={driveValues} />
+  <Banner second />
+  <ContactSection />
 </BaseLayout>

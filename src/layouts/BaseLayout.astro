@@ -1,24 +1,57 @@
 ---
 import { ViewTransitions } from "astro:transitions";
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import '../styles/global.css';
-const { pageTitle } = Astro.props;
+import "@fontsource/chakra-petch/500.css";
+import "@fontsource/chakra-petch/600.css";
+import "@fontsource/chakra-petch/700.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/400-italic.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/jetbrains-mono/600.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  pageTitle: string;
+  description?: string;
+}
+
+const {
+  pageTitle,
+  description = "Carlos Rangel — Retro developer portfolio, projects, and technical blog built with Astro.",
+} = Astro.props;
+
+const lineNumbers = Array.from({ length: 240 }, (_, i) => i + 1);
 ---
+
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11131C" />
+    <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <title>{pageTitle}</title>
+    <title>{pageTitle} — Carlos Rangel Dev</title>
     <ViewTransitions />
   </head>
   <body>
-    <Header />
-    <h1>{pageTitle}</h1>
-    <slot />
-    <Footer />
+    <a class="skip-link" href="#content">Skip to content</a>
+    <aside class="line-numbers" aria-hidden="true">
+      {lineNumbers.map((num) => <div>{num}</div>)}
+    </aside>
+    <div class="site">
+      <Header />
+      <main id="content">
+        <slot />
+      </main>
+      <Footer />
+    </div>
     <script>
       import "../scripts/menu.js";
     </script>

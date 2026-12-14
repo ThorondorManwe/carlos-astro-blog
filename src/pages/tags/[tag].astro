@@ -1,16 +1,18 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import BlogPost from "../../components/BlogPost.astro";
+import CodeTitle from "../../components/CodeTitle.astro";
 
 export async function getStaticPaths() {
   const allPosts = await getCollection("posts");
-  const uniqueTags = [...new Set(allPosts.map((post) => post.data.tags).flat())];
+  const uniqueTags = [
+    ...new Set(allPosts.map((post) => post.data.tags).flat()),
+  ];
 
   return uniqueTags.map((tag) => {
-    const filteredPosts = allPosts.filter((post) =>
-      post.data.tags.includes(tag)
-    );
+    const filteredPosts = allPosts
+      .filter((post) => post.data.tags.includes(tag))
+      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
     return {
       params: { tag },
       props: { posts: filteredPosts },
@@ -22,9 +24,37 @@ const { tag } = Astro.params;
 const { posts } = Astro.props;
 ---
 
-<BaseLayout pageTitle={tag}>
-    <p>Posts tagged with {tag}</p>
-    <ul>
-        { posts.map((post) => <BlogPost url={`/posts/${post.slug}/`} title={post.data.title} />) }
-    </ul>
+<BaseLayout pageTitle={`#${tag}`} description={`Blog posts tagged with ${tag}.`}>
+  <section class="page-intro">
+    <CodeTitle>#{tag}</CodeTitle>
+    <p>...Showing {posts.length} {posts.length === 1 ? "post" : "posts"} tagged with "{tag}".</p>
+    <div class="page-intro-actions">
+      <a class="outline-link secondary" href="/tags/">{"{all_tags}"}</a>
+      <a class="outline-link secondary" href="/blog/">{"{all_posts}"}</a>
+    </div>
+  </section>
+
+  <section class="service-table">
+    {
+      posts.map((post) => (
+        <article>
+          <div class="table-title">
+            <span>{`{ ${post.data.pubDate.toISOString().slice(0, 10)} }`}</span>
+            <h2>
+              <a href={`/posts/${post.slug}/`}>
+                &lt; <em>{post.data.title}</em> &gt;
+              </a>
+            </h2>
+          </div>
+          <div>
+            <h4>// BY {post.data.author.toUpperCase()}</h4>
+            <p>{post.data.description}</p>
+            <div class="project-card-actions">
+              <a href={`/posts/${post.slug}/`}>{"{read_post ↗}"}</a>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </section>
 </BaseLayout>

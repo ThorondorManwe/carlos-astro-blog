@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CodeTitle from "../components/CodeTitle.astro";
+import ContactSection from "../components/ContactSection.astro";
+import { pageIntro, serviceCopy, servicesList } from "../data/site";
+---
+
+<BaseLayout
+  pageTitle="_services"
+  description="WordPress websites, application maintenance, frontend development, and fullstack web development by Carlos Rangel."
+>
+  <section class="page-intro">
+    <CodeTitle>services</CodeTitle>
+    <p>{pageIntro}</p>
+  </section>
+
+  <section class="service-table">
+    {
+      servicesList.map((name, i) => (
+        <article>
+          <div class="table-title">
+            <span>{`{ 0${i + 1} }`}</span>
+            <h2>
+              &lt; <em>{name}</em> &gt;
+            </h2>
+          </div>
+          <p>{serviceCopy}</p>
+        </article>
+      ))
+    }
+  </section>
+
+  <ContactSection />
+</BaseLayout>

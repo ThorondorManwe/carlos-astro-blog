@@ -2,28 +2,28 @@
 layout: ../../layouts/BlogLayout.astro
 title: 'Property Pulse'
 pubDate: 2024-09-01
-description: 'A project from the course Next.js From Scratch by Brad Traversy.'
+description: 'A Next.js rental application with server rendering, listing management, and Google sign-in, built through Brad Traversy’s Next.js From Scratch course.'
 author: 'Carlos Rangel'
-jobplace: 'Unnemployed'
+jobplace: 'Personal learning project'
 image:
     url: 'https://micaminodev.com/wp-content/uploads/Property_pulse.webp'
-    alt: 'Programa de Resultados Electorales Preliminares 2024.'
+    alt: 'Property Pulse rental property search and listings interface.'
 ---
-This is an interesting project because it is an application that has FrontEnd components but also has Backend functionality, it allows the user to save properties for sale or rent and log in with Google.
+Property Pulse is a rental property application that combines a Next.js interface with backend functionality. Users can sign in with Google, manage property listings, and save properties they want to revisit.
 
-It is an application that I made as part of Brad Traversy's [Next.js From Scratch 2024](https://www.traversymedia.com/nextjs-from-scratch) course to learn the basics of Next.js and get to work on the IEEA application in my first job as a FrontEnd developer. I took this course at the same time that I started creating components for the PREP application because since it is essentially React, it becomes simple for those of us who know this library.
+I built it through Brad Traversy's [Next.js From Scratch 2024](https://www.traversymedia.com/nextjs-from-scratch) course while learning Next.js for my work on PREP 2024. It gave me a place to practice concepts outside the professional codebase and build on my existing React knowledge.
 
-The landing page of the course says: “Learn Next.js by building a full-featured property rental server-side rendered website from the ground up” and I think it fulfills that because in the end I managed to feel very comfortable using Next.js and as a React developer in general.
+The project helped me understand how server rendering, authentication, database access, and image uploads fit together in a fullstack application.
 
-Some of the skills I learned while making this application:
+The implementation covered:
 
-- Create SSR websites with Next.js
-- React Server Components & Server Actions
-- MongoDB, Mongoose for database interaction
-- Next Auth & Google provider for authentication
-- User profiles with listing management
-- Cloudinary Image integration
-- Implement Bookmarking, maps, pagination, sharing
-- Create nternal messaging system for communication
+- Server-side rendering with Next.js.
+- React Server Components and Server Actions.
+- Database interaction with MongoDB and Mongoose.
+- Authentication with NextAuth and its Google provider.
+- User profiles and listing management.
+- Image integration with Cloudinary.
+- Bookmarking, maps, pagination, and sharing.
+- Internal messaging between users.
 
-[I deployed the application in Vercel](https://property-pulse-sable.vercel.app/).
+[Explore the application on Vercel](https://property-pulse-sable.vercel.app/).

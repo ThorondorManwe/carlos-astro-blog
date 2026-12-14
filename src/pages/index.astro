@@ -1,24 +1,126 @@
 ---
-import Greeting from "../components/Greeting";
-import TypingMessage from "../components/TypingMessage";
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-const pageTitle = "Carlos Rangel Dev";
+import CodeTitle from "../components/CodeTitle.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Banner from "../components/Banner.astro";
+import ContactSection from "../components/ContactSection.astro";
+import RoleRotator from "../components/RoleRotator.jsx";
+import PortfolioGallery from "../components/PortfolioGallery.jsx";
+import {
+  cvUrl,
+  heroRoles,
+  portfolioProjects,
+} from "../data/site";
+
+const allPosts = (await getCollection("posts")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const recentPosts = allPosts.slice(0, 3);
 ---
 
-<BaseLayout pageTitle={pageTitle}>
-  <section class="home" id="hero">
+<BaseLayout pageTitle="_home">
+  <section class="hero">
+    <p>// HI, I'M CARLOS RANGEL, A...</p>
+    <CodeTitle>
+      <RoleRotator client:load roles={heroRoles} />
+    </CodeTitle>
+    <a class="down" href="#about" aria-label="Explore about me">{"==>"}</a>
+  </section>
 
-    <div class="home-content">
-      <TypingMessage client:load />
-      <p>I am a programmer from Aguascalientes, México</p>
-      <p>I like to learn new stuff on the web, books and courses. I like to practice judo and read scary books in my free time.</p>
+  <Banner />
 
-      <a href="https://drive.google.com/file/d/1bm7KByEU9Ox6pb1GXYq6qQhd4fGpKIpr/view?usp=sharing" target="_blank" class="btn">Download CV</a>
-    </div>
-
-    <div class="home-img">
-      <!-- <img src="images/home.png" alt="" /> -->
-      <a class="css-peeps" href="https://www.linkedin.com/in/carlos-rangel-dev/" target="_blank"></a>
+  <section class="about-section" id="about">
+    <SectionHeading
+      name="about_me"
+      symbol="{/}"
+      text="...I am a programmer from Aguascalientes, México."
+    />
+    <div class="about-copy">
+      <h3>
+        ...I'm Carlos Rangel, a fullstack developer building enterprise
+        applications and web projects with JavaScript, React, and backend technologies;
+      </h3>
+      <p>
+        ...At Benchmark Gensuite, I build client-specific features, resolve
+        defects, and contribute to AI model integrations. My own projects use
+        React, TypeScript, Laravel, and PostgreSQL. I'm open to international
+        remote roles or hybrid opportunities in Mexico.
+      </p>
+      <div class="about-actions">
+        <a class="outline-link" href="/about/">{"{read_more}"}</a>
+        <a
+          class="outline-link secondary"
+          href={cvUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {"{download_cv ↗}"}
+        </a>
+      </div>
     </div>
   </section>
+
+  <section class="home-portfolio">
+    <SectionHeading name="portfolio" symbol="(!)" />
+    <PortfolioGallery client:load items={portfolioProjects} home />
+    <div class="section-cta">
+      <a class="outline-link" href="/portfolio/">{"{all_projects}"}</a>
+    </div>
+  </section>
+
+  <section class="home-blog">
+    <SectionHeading
+      name="blog"
+      symbol="{>}"
+      text="...This is where I post about my journey learning Astro, Next.js, ThreeJS, Python and more."
+    />
+    <div class="service-table">
+      {
+        recentPosts.map((post) => (
+          <article>
+            <div class="table-title">
+              <span>{`{ ${post.data.pubDate.toISOString().slice(0, 10)} }`}</span>
+              <h3>
+                <a href={`/posts/${post.slug}/`}>
+                  &lt; <em>{post.data.title}</em> &gt;
+                </a>
+              </h3>
+            </div>
+            <div>
+              <h4>// BY {post.data.author.toUpperCase()}</h4>
+              <p>{post.data.description}</p>
+              <div class="blog-meta-tags">
+                {post.data.tags.map((tag) => (
+                  <a class="retro-tag" href={`/tags/${tag}/`}>
+                    #{tag}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <div class="section-cta">
+      <a class="outline-link" href="/blog/">{"{all_posts}"}</a>
+    </div>
+  </section>
+
+  <section class="home-services">
+    <SectionHeading name="services" symbol="{#}" />
+    {
+      ["_wordpress implementer", "_front-end developer", "_fullstack developer"].map(
+        (service) => (
+          <a href="/services/">
+            <CodeTitle as="h3">{service}</CodeTitle>
+          </a>
+        ),
+      )
+    }
+    <a class="outline-link" href="/services/">{"{all_services}"}</a>
+  </section>
+
+  <Banner second />
+  <ContactSection />
 </BaseLayout>

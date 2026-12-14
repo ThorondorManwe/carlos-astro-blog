@@ -1,36 +1,43 @@
 ---
-import BaseLayout from './BaseLayout.astro';
-import { fade } from "astro:transitions";
-const { frontmatter } = Astro.props;
----
-<BaseLayout pageTitle={frontmatter.title}>
+import BaseLayout from "./BaseLayout.astro";
+import { portfolioProjects } from "../data/site";
 
-  <div class="article-full flow-content">
-    <p><em>{frontmatter.description}</em></p>
-    <p>Working at: {frontmatter.jobplace}</p>
-  
-    <img class="project-image" src={frontmatter.image.url} alt={frontmatter.image.alt} />
+const { frontmatter, slug } = Astro.props;
+const projectMeta = portfolioProjects.find((p) => p.slug === slug);
+---
+
+<BaseLayout
+  pageTitle={frontmatter.title}
+  description={frontmatter.description}
+>
+  <header class="article-header">
+    <a class="article-back" href="/portfolio/">{"<-- _back_to_portfolio"}</a>
+    <h1>{frontmatter.title}</h1>
+    <p class="article-description">// {frontmatter.description}</p>
+    <div class="article-meta">
+      <span>{`{ working_at: ${frontmatter.jobplace} }`}</span>
+      {
+        projectMeta?.liveUrl && (
+          <a
+            href={projectMeta.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {"{ live_demo ↗ }"}
+          </a>
+        )
+      }
     </div>
-  </div>
+    {
+      frontmatter.image?.url && (
+        <img
+          class="article-cover"
+          src={frontmatter.image.url}
+          alt={frontmatter.image.alt}
+        />
+      )
+    }
+  </header>
 
   <slot />
 </BaseLayout>
-<style>
-  a {
-    color: #00539F;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    margin: 0.25em;
-    border: dotted 1px #a1a1a1;
-    border-radius: .5em;
-    padding: .5em 1em;
-    font-size: 1.15em;
-    background-color: #F8FCFD;
-  }
-</style>
