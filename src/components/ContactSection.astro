@@ -1,9 +1,23 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
 import ContactForm from "./ContactForm.jsx";
+import { getSiteData } from "../i18n/translations";
+import type { Locale } from "../i18n/utils";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = getSiteData(locale);
 ---
 
 <section class="contact-section">
-  <SectionHeading name="contact_me" symbol="{*}" divider="ticks" />
-  <ContactForm client:load />
+  <SectionHeading
+    name={t.pages.home.contactHeading}
+    symbol="{*}"
+    divider="ticks"
+    locale={locale}
+  />
+  <ContactForm client:load labels={t.contactForm} />
 </section>

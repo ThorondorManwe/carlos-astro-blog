@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeTitle from "../CodeTitle.astro";
+import SectionHeading from "../SectionHeading.astro";
+import Banner from "../Banner.astro";
+import ValueGrid from "../ValueGrid.astro";
+import ContactSection from "../ContactSection.astro";
+import { cvUrl } from "../../data/site";
+import { getSiteData } from "../../i18n/translations";
+import type { Locale } from "../../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getSiteData(locale);
+const copy = t.pages.resume;
+---
+
+<BaseLayout
+  pageTitle={copy.pageTitle}
+  description={copy.description}
+  locale={locale}
+>
+  <section class="page-intro">
+    <CodeTitle>{copy.codeTitle}</CodeTitle>
+    <p>
+      {t.pageIntro} {copy.introSuffix}
+    </p>
+    <div class="page-intro-actions">
+      <a
+        class="outline-link"
+        href={cvUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {copy.downloadCv}
+      </a>
+    </div>
+  </section>
+
+  <Banner locale={locale} />
+
+  <section class="resume-section">
+    <SectionHeading name={copy.experienceHeading} locale={locale} />
+    <div class="service-table">
+      {
+        t.experienceList.map((item) => (
+          <article>
+            <div class="table-title">
+              <span>
+                {`{ ${item.start}`}
+                <br />
+                {`${item.end} }`}
+              </span>
+              <h3>
+                &lt; <em>{item.company}</em> &gt;
+              </h3>
+            </div>
+            <div>
+              <h4>// {item.role}</h4>
+              <p>{item.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <ValueGrid
+    heading={copy.skillsHeading}
+    introText={copy.skillsIntro}
+    items={t.resumeSkills}
+    locale={locale}
+  />
+
+  <Banner second locale={locale} />
+  <ContactSection locale={locale} />
+</BaseLayout>

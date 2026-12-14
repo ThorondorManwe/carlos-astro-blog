@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeTitle from "../CodeTitle.astro";
+import { getSiteData, getTagLabel } from "../../i18n/translations";
+import {
+  localizePath,
+  stripLocaleFromSlug,
+  type Locale,
+} from "../../i18n/utils";
+
+interface Props {
+  locale: Locale;
+  tag: string;
+  posts: CollectionEntry<"posts">[];
+}
+
+const { locale, tag, posts } = Astro.props;
+const t = getSiteData(locale);
+const copy = t.pages.tags;
+const blogCopy = t.pages.blog;
+const tagLabel = getTagLabel(tag, locale);
+---
+
+<BaseLayout
+  pageTitle={`#${tagLabel}`}
+  description={copy.tagDescription(tagLabel)}
+  locale={locale}
+>
+  <section class="page-intro">
+    <CodeTitle>#{tagLabel}</CodeTitle>
+    <p>{copy.showingPosts(posts.length, tagLabel)}</p>
+    <div class="page-intro-actions">
+      <a class="outline-link secondary" href={localizePath("/tags/", locale)}>
+        {copy.allTags}
+      </a>
+      <a class="outline-link secondary" href={localizePath("/blog/", locale)}>
+        {copy.allPosts}
+      </a>
+    </div>
+  </section>
+
+  <section class="service-table">
+    {
+      posts.map((post) => {
+        const cleanSlug = stripLocaleFromSlug(post.slug);
+        return (
+          <article>
+            <div class="table-title">
+              <span>{`{ ${post.data.pubDate.toISOString().slice(0, 10)} }`}</span>
+              <h2>
+                <a href={localizePath(`/posts/${cleanSlug}/`, locale)}>
+                  &lt; <em>{post.data.title}</em> &gt;
+                </a>
+              </h2>
+            </div>
+            <div>
+              <h4>
+                {blogCopy.byAuthorPrefix}
+                {post.data.author.toUpperCase()}
+              </h4>
+              <p>{post.data.description}</p>
+              <div class="project-card-actions">
+                <a href={localizePath(`/posts/${cleanSlug}/`, locale)}>
+                  {blogCopy.readPost}
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </section>
+</BaseLayout>

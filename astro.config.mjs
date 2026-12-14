@@ -5,5 +5,12 @@ import react from "@astrojs/react";
 // https://astro.build/config
 export default defineConfig({
   site: "https://frabjous-lolly-6837d2.netlify.app/",
-  integrations: [react()]
+  integrations: [react()],
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "es"],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
 });

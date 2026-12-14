@@ -1,19 +1,24 @@
-import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
+import rss from "@astrojs/rss";
+import { getCollection } from "astro:content";
+import { getSiteData } from "../i18n/translations";
+import { getEntryLocale, stripLocaleFromSlug } from "../i18n/utils";
 
 export async function GET(context) {
-  const posts = await getCollection("posts");
+  const posts = (await getCollection("posts"))
+    .filter((entry) => getEntryLocale(entry.id) === "en")
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const rssMeta = getSiteData("en").pages.rss;
 
   return rss({
-    title: 'Astro Learner | Blog',
-    description: 'My journey learning Astro',
+    title: rssMeta.title,
+    description: rssMeta.description,
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
-      link: `/posts/${post.slug}/`,
+      link: `/posts/${stripLocaleFromSlug(post.slug)}/`,
     })),
-    customData: `<language>en-us</language>`,
+    customData: `<language>${rssMeta.language}</language>`,
   });
 }

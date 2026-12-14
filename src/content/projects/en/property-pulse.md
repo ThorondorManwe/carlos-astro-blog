@@ -1,5 +1,5 @@
 ---
-layout: ../../layouts/BlogLayout.astro
+layout: ../../../layouts/BlogLayout.astro
 title: 'Property Pulse'
 pubDate: 2024-09-01
 description: 'A Next.js rental application with server rendering, listing management, and Google sign-in, built through Brad Traversy’s Next.js From Scratch course.'

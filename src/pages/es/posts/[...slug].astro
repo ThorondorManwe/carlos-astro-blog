@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import MarkdownPostLayout from "../../../layouts/MarkdownPostLayout.astro";
+import { getEntryLocale, stripLocaleFromSlug } from "../../../i18n/utils";
+
+export async function getStaticPaths() {
+  const blogEntries = (await getCollection("posts")).filter(
+    (entry) => getEntryLocale(entry.id) === "es",
+  );
+  return blogEntries.map((entry) => ({
+    params: { slug: stripLocaleFromSlug(entry.slug) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<MarkdownPostLayout frontmatter={entry.data} locale="es">
+  <Content />
+</MarkdownPostLayout>

@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import TagDetailPage from "../../../components/pages/TagDetailPage.astro";
+import { getEntryLocale } from "../../../i18n/utils";
+
+export async function getStaticPaths() {
+  const allPosts = (await getCollection("posts")).filter(
+    (entry) => getEntryLocale(entry.id) === "es",
+  );
+  const uniqueTags = [
+    ...new Set(allPosts.map((post) => post.data.tags).flat()),
+  ];
+
+  return uniqueTags.map((tag) => {
+    const filteredPosts = allPosts
+      .filter((post) => post.data.tags.includes(tag))
+      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+    return {
+      params: { tag },
+      props: { posts: filteredPosts },
+    };
+  });
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<TagDetailPage locale="es" tag={tag!} posts={posts} />

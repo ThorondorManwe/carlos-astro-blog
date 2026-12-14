@@ -1,7 +1,19 @@
 import { useState } from "react";
 
-export default function ContactForm() {
+const defaultLabels = {
+  nameLabel: "Name",
+  namePlaceholder: "_name *",
+  emailLabel: "Email",
+  emailPlaceholder: "_email *",
+  messageLabel: "Message",
+  messagePlaceholder: "_message *",
+  submitLabel: "Send",
+  feedbackSent: "// Demo message received locally. No email has been sent.",
+};
+
+export default function ContactForm({ labels = defaultLabels }) {
   const [sent, setSent] = useState(false);
+  const copy = { ...defaultLabels, ...labels };
 
   return (
     <form
@@ -12,30 +24,38 @@ export default function ContactForm() {
       onChange={() => setSent(false)}
     >
       <label>
-        <span className="sr-only">Name</span>
-        <input required name="name" autoComplete="name" placeholder="_name *" />
+        <span className="sr-only">{copy.nameLabel}</span>
+        <input
+          required
+          name="name"
+          autoComplete="name"
+          placeholder={copy.namePlaceholder}
+        />
       </label>
       <label>
-        <span className="sr-only">Email</span>
+        <span className="sr-only">{copy.emailLabel}</span>
         <input
           required
           type="email"
           name="email"
           autoComplete="email"
-          placeholder="_email *"
+          placeholder={copy.emailPlaceholder}
         />
       </label>
       <label>
-        <span className="sr-only">Message</span>
-        <textarea required name="message" placeholder="_message *" rows={4} />
+        <span className="sr-only">{copy.messageLabel}</span>
+        <textarea
+          required
+          name="message"
+          placeholder={copy.messagePlaceholder}
+          rows={4}
+        />
       </label>
       <button className="send" type="submit">
-        Send
+        {copy.submitLabel}
       </button>
       <p className="form-feedback" role="status">
-        {sent
-          ? "// Demo message received locally. No email has been sent."
-          : ""}
+        {sent ? copy.feedbackSent : ""}
       </p>
     </form>
   );

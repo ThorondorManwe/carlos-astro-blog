@@ -155,9 +155,9 @@ em {
   position: absolute;
   top: 0;
   left: 0;
-  width: 96px;
+  width: 118px;
   height: 10px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 10'%3E%3Cpolyline points='0,2 82,2 92,9' fill='none' stroke='%2338d9f5' stroke-width='1.5'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 118 10'%3E%3Cpolyline points='0,2 104,2 114,9' fill='none' stroke='%2338d9f5' stroke-width='1.5'/%3E%3C/svg%3E")
     no-repeat left top / contain;
   pointer-events: none;
   opacity: 0.85;
@@ -276,6 +276,80 @@ nav a.active {
 .navigation nav a.nav-cta.active {
   background: var(--purple);
   color: var(--bg);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Language Switcher (ES/EN) next to main menu */
+.lang-switcher {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  gap: 4px;
+}
+
+.lang-switcher::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: rgba(56, 217, 245, 0.35);
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+.lang-switcher::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: rgba(24, 27, 40, 0.92);
+  clip-path: polygon(
+    7.5px 0,
+    100% 0,
+    100% calc(100% - 7.5px),
+    calc(100% - 7.5px) 100%,
+    0 100%,
+    0 7.5px
+  );
+}
+
+.lang-option {
+  padding: 4px 5px;
+  color: var(--muted);
+  transition: color 0.18s ease;
+  line-height: 1;
+}
+
+.lang-option:hover {
+  color: var(--text);
+}
+
+.lang-option.active {
+  color: var(--cyan);
+}
+
+.lang-sep {
+  color: var(--gutter);
+  user-select: none;
+  font-weight: 400;
 }
 
 .menu-toggle {
@@ -1827,24 +1901,25 @@ dialog h2 {
 }
 
 /* Tablet & Compact Desktop */
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .navigation nav {
     font-size: 13px;
     padding-left: 14px;
   }
   .navigation nav a {
-    padding: 9px 8px;
+    padding: 9px 7px;
   }
   .navigation nav a.nav-cta {
-    padding: 9px 14px;
+    padding: 9px 13px;
+    margin-left: 4px;
   }
   .table-title {
     padding-left: 6%;
   }
 }
 
-/* Mobile Nav Breakpoint (8 links in chamfered HUD bar collapse cleanly at 980px) */
-@media (max-width: 980px) {
+/* Mobile Nav Breakpoint (8 links + ES/EN switcher collapse cleanly at 1080px) */
+@media (max-width: 1080px) {
   .menu-toggle {
     display: inline-flex;
     align-items: center;

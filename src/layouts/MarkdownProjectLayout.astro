@@ -1,21 +1,42 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import { portfolioProjects } from "../data/site";
+import { getSiteData } from "../i18n/translations";
+import { localizePath, type Locale } from "../i18n/utils";
 
-const { frontmatter, slug } = Astro.props;
-const projectMeta = portfolioProjects.find((p) => p.slug === slug);
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    jobplace: string;
+    image?: {
+      url: string;
+      alt: string;
+    };
+  };
+  slug: string;
+  locale?: Locale;
+}
+
+const { frontmatter, slug, locale = "en" } = Astro.props;
+const t = getSiteData(locale);
+const projectMeta = t.portfolioProjects.find((p) => p.slug === slug);
 ---
 
 <BaseLayout
   pageTitle={frontmatter.title}
   description={frontmatter.description}
+  locale={locale}
 >
   <header class="article-header">
-    <a class="article-back" href="/portfolio/">{"<-- _back_to_portfolio"}</a>
+    <a class="article-back" href={localizePath("/portfolio/", locale)}>
+      {t.pages.projectLayout.backToPortfolio}
+    </a>
     <h1>{frontmatter.title}</h1>
     <p class="article-description">// {frontmatter.description}</p>
     <div class="article-meta">
-      <span>{`{ working_at: ${frontmatter.jobplace} }`}</span>
+      <span>
+        {`{ ${t.pages.projectLayout.workingAtLabel}: ${frontmatter.jobplace} }`}
+      </span>
       {
         projectMeta?.liveUrl && (
           <a
@@ -23,7 +44,7 @@ const projectMeta = portfolioProjects.find((p) => p.slug === slug);
             target="_blank"
             rel="noopener noreferrer"
           >
-            {"{ live_demo ↗ }"}
+            {t.pages.projectLayout.liveDemo}
           </a>
         )
       }

@@ -1,5 +1,6 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
+import type { Locale } from "../i18n/utils";
 
 interface GridItem {
   symbol: string;
@@ -11,13 +12,14 @@ interface Props {
   heading: string;
   introText?: string;
   items: GridItem[];
+  locale?: Locale;
 }
 
-const { heading, introText, items } = Astro.props;
+const { heading, introText, items, locale = "en" } = Astro.props;
 ---
 
 <section class="values">
-  <SectionHeading name={heading} text={introText} />
+  <SectionHeading name={heading} text={introText} locale={locale} />
   <div class="value-grid">
     {
       items.map((item) => (

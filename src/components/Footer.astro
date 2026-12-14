@@ -2,14 +2,20 @@
 import Navigation from "./Navigation.astro";
 import CyberDivider from "./CyberDivider.astro";
 import { socials } from "../data/site";
+import type { Locale } from "../i18n/utils";
 
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <CyberDivider variant="ticks" />
   <div class="footer-inner">
-    <Navigation footer />
+    <Navigation footer locale={locale} />
     <div class="socials">
       {
         socials.map((item) => (

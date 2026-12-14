@@ -1,0 +1,88 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeTitle from "../CodeTitle.astro";
+import ContactSection from "../ContactSection.astro";
+import { getSiteData, getTagLabel } from "../../i18n/translations";
+import {
+  getEntryLocale,
+  localizePath,
+  stripLocaleFromSlug,
+  type Locale,
+} from "../../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getSiteData(locale);
+const copy = t.pages.blog;
+
+const allPosts = (await getCollection("posts"))
+  .filter((entry) => getEntryLocale(entry.id) === locale)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  pageTitle={copy.pageTitle}
+  description={copy.description}
+  locale={locale}
+>
+  <section class="page-intro">
+    <CodeTitle>{copy.codeTitle}</CodeTitle>
+    <p>{copy.intro}</p>
+    <div class="page-intro-actions">
+      <a class="outline-link secondary" href={localizePath("/tags/", locale)}>
+        {copy.browseTags}
+      </a>
+      <a class="outline-link secondary" href={localizePath("/rss.xml", locale)}>
+        {copy.rssFeed}
+      </a>
+    </div>
+  </section>
+
+  <section class="service-table">
+    {
+      allPosts.map((post) => {
+        const cleanSlug = stripLocaleFromSlug(post.slug);
+        return (
+          <article>
+            <div class="table-title">
+              <span>{`{ ${post.data.pubDate.toISOString().slice(0, 10)} }`}</span>
+              <h2>
+                <a href={localizePath(`/posts/${cleanSlug}/`, locale)}>
+                  &lt; <em>{post.data.title}</em> &gt;
+                </a>
+              </h2>
+            </div>
+            <div>
+              <h4>
+                {copy.byAuthorPrefix}
+                {post.data.author.toUpperCase()}
+              </h4>
+              <p>{post.data.description}</p>
+              <div class="blog-meta-tags">
+                {post.data.tags.map((tag) => (
+                  <a
+                    class="retro-tag"
+                    href={localizePath(`/tags/${tag}/`, locale)}
+                  >
+                    #{getTagLabel(tag, locale)}
+                  </a>
+                ))}
+              </div>
+              <div class="project-card-actions">
+                <a href={localizePath(`/posts/${cleanSlug}/`, locale)}>
+                  {copy.readPost}
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </section>
+
+  <ContactSection locale={locale} />
+</BaseLayout>

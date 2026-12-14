@@ -1,0 +1,124 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeTitle from "../CodeTitle.astro";
+import SectionHeading from "../SectionHeading.astro";
+import Banner from "../Banner.astro";
+import ValueGrid from "../ValueGrid.astro";
+import ContactSection from "../ContactSection.astro";
+import { getSiteData } from "../../i18n/translations";
+import type { Locale } from "../../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getSiteData(locale);
+const copy = t.pages.about;
+---
+
+<BaseLayout
+  pageTitle={copy.pageTitle}
+  description={copy.description}
+  locale={locale}
+>
+  <section class="about-intro">
+    <CodeTitle>{copy.codeTitle}</CodeTitle>
+    <h2>{t.experienceHeadline};</h2>
+
+    <div class="about-bio-split">
+      <div class="about-bio-copy">
+        <p>{t.aboutLorem}</p>
+      </div>
+      <div class="about-doodle-wrap">
+        <a
+          class="css-peeps"
+          href="https://www.linkedin.com/in/carlos-rangel-dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={copy.doodleAriaLabel}
+        ></a>
+        <span class="about-doodle-caption">// carlos_rangel.peep</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-facts">
+    <SectionHeading
+      name={copy.factsHeading}
+      symbol="{/}"
+      text={copy.factsHeadingText}
+      locale={locale}
+    />
+    <div class="service-table">
+      <article>
+        <div class="table-title">
+          <span>{"{ 01 }"}</span>
+          <h3>&lt; <em>{copy.identityTitle}</em> &gt;</h3>
+        </div>
+        <div>
+          <h4>{copy.quickFactsLabel}</h4>
+          <ul class="facts-list">
+            <li>
+              {copy.factNamePrefix} {t.identity.firstName}.
+            </li>
+            <li>
+              {copy.factLocationPrefix} {t.identity.location} ({t.identity.country}){" "}
+              {copy.factLocationMiddle} {t.identity.occupation}.{" "}
+              {copy.factLocationSuffix}
+            </li>
+            <li>
+              {copy.factHobbiesPrefix} {t.identity.hobbies.join(", ")}
+              {copy.factHobbiesSuffix}
+            </li>
+            <li>{copy.factEducation}</li>
+          </ul>
+          {t.identity.happy && <p class="facts-note">{copy.happyNote}</p>}
+        </div>
+      </article>
+
+      <article>
+        <div class="table-title">
+          <span>{"{ 02 }"}</span>
+          <h3>&lt; <em>{copy.skillsTitle}</em> &gt;</h3>
+        </div>
+        <div>
+          <h4>{copy.stackLabel}</h4>
+          <div class="retro-badges">
+            {
+              t.identity.skills.map((skill) => (
+                <span class="retro-badge">{skill}</span>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <div class="table-title">
+          <span>{"{ 03 }"}</span>
+          <h3>&lt; <em>{copy.learningTitle}</em> &gt;</h3>
+        </div>
+        <div>
+          <h4>{copy.exploringLabel}</h4>
+          <div class="retro-badges">
+            {
+              t.identity.learning.map((subject) => (
+                <span class="retro-badge learning">{subject}</span>
+              ))
+            }
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <Banner locale={locale} />
+  <ValueGrid
+    heading={copy.driveHeading}
+    items={t.driveValues}
+    locale={locale}
+  />
+  <Banner second locale={locale} />
+  <ContactSection locale={locale} />
+</BaseLayout>

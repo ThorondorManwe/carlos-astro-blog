@@ -1,22 +1,36 @@
 ---
 import Navigation from "./Navigation.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { getSiteData } from "../i18n/translations";
+import { localizePath, type Locale } from "../i18n/utils";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = getSiteData(locale);
+const homeHref = localizePath("/", locale);
 ---
 
 <header>
-  <a class="logo" href="/" aria-label="Carlos Rangel home">
+  <a class="logo" href={homeHref} aria-label={t.meta.logoAriaLabel}>
     <span class="logo-main">// carlos</span>
     <span class="logo-sub">web_dev</span>
   </a>
-  <button
-    class="menu-toggle"
-    type="button"
-    aria-label="Toggle navigation"
-    aria-expanded="false"
-    aria-controls="mobile-nav"
-  >
-    ☰
-  </button>
-  <div id="mobile-nav" class="navigation">
-    <Navigation />
+  <div class="header-controls">
+    <div id="mobile-nav" class="navigation">
+      <Navigation locale={locale} />
+    </div>
+    <LanguageSwitcher locale={locale} />
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label={t.meta.menuToggleAriaLabel}
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      ☰
+    </button>
   </div>
 </header>

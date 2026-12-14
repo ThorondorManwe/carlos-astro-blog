@@ -3,11 +3,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CodeTitle from "../components/CodeTitle.astro";
 ---
 
-<BaseLayout pageTitle="404">
+<BaseLayout pageTitle="404" locale="en">
   <section class="page-intro">
     <CodeTitle>404</CodeTitle>
-    <p>
+    <p id="not-found-en">
       Page not found. <a href="/">Return _home</a>
+    </p>
+    <p id="not-found-es" style="margin-top: 12px;">
+      Página no encontrada. <a href="/es/">Volver al _inicio</a>
     </p>
   </section>
 </BaseLayout>

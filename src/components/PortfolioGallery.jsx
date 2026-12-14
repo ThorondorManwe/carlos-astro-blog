@@ -1,10 +1,34 @@
 import { useEffect, useRef, useState } from "react";
 
+const defaultLabels = {
+  categoriesAriaLabel: "Project categories",
+  categoryLabels: {
+    "all projects": "all projects",
+    "next.js": "next.js",
+    react: "react",
+    "full-stack": "full-stack",
+  },
+  projectPrefix: "PROJECT",
+  viewProjectPrefix: "View",
+  previewAltSuffix: "project preview",
+  enlargedPreviewAltSuffix: "enlarged preview",
+  details: "{details}",
+  liveDemo: "{live_demo ↗}",
+  dialogFallbackLabel: "Project preview",
+  projectSuffix: "project",
+  closeProjectAriaLabel: "Close project",
+  readCaseStudy: "{read_case_study}",
+  openLiveSite: "{open_live_site ↗}",
+  projectsBasePath: "/projects",
+};
+
 export default function PortfolioGallery({
   items,
   categories = [],
   home = false,
+  labels = defaultLabels,
 }) {
+  const copy = { ...defaultLabels, ...labels };
   const [filter, setFilter] = useState("all projects");
   const [selected, setSelected] = useState(null);
   const dialogRef = useRef(null);
@@ -61,7 +85,7 @@ export default function PortfolioGallery({
   return (
     <>
       {!home && categories.length > 0 && (
-        <div className="filters" aria-label="Project categories">
+        <div className="filters" aria-label={copy.categoriesAriaLabel}>
           {categories.map((category) => (
             <button
               key={category}
@@ -69,7 +93,7 @@ export default function PortfolioGallery({
               aria-pressed={filter === category}
               onClick={() => selectCategory(category)}
             >
-              {category}
+              {copy.categoryLabels?.[category] ?? category}
             </button>
           ))}
         </div>
@@ -79,18 +103,18 @@ export default function PortfolioGallery({
         {visibleItems.map((project, index) => (
           <article key={project.slug} className="cyber-card">
             <div className="cyber-card-meta" aria-hidden="true">
-              <span>{`/// PROJECT_${String(index + 1).padStart(2, "0")}`}</span>
+              <span>{`/// ${copy.projectPrefix}_${String(index + 1).padStart(2, "0")}`}</span>
               <span className="cyber-card-cat">{`[${project.category.toUpperCase()}]`}</span>
             </div>
             <button
               type="button"
               className="project-image"
               onClick={(e) => show(project, e)}
-              aria-label={`View ${project.name}`}
+              aria-label={`${copy.viewProjectPrefix} ${project.name}`}
             >
               <img
                 src={project.image}
-                alt={`${project.name} project preview`}
+                alt={`${project.name} ${copy.previewAltSuffix}`}
                 loading="lazy"
                 onError={(e) => {
                   if (
@@ -107,18 +131,22 @@ export default function PortfolioGallery({
             </button>
 
             <h3 className="project-card-title">
-              <a href={`/projects/${project.slug}/`}>{`{ ${project.name} }`}</a>
+              <a href={`${copy.projectsBasePath}/${project.slug}/`}>
+                {`{ ${project.name} }`}
+              </a>
             </h3>
             <p className="project-card-desc">// {project.description}</p>
             <span className="cyber-dash" aria-hidden="true" />
             <div className="project-card-actions">
-              <a href={`/projects/${project.slug}/`}>{"{details}"}</a>
+              <a href={`${copy.projectsBasePath}/${project.slug}/`}>
+                {copy.details}
+              </a>
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {"{live_demo ↗}"}
+                {copy.liveDemo}
               </a>
             </div>
           </article>
@@ -132,12 +160,16 @@ export default function PortfolioGallery({
           openerRef.current?.focus();
         }}
         onClick={(e) => e.target === dialogRef.current && close()}
-        aria-label={selected ? `${selected.name} project` : "Project preview"}
+        aria-label={
+          selected
+            ? `${selected.name} ${copy.projectSuffix}`
+            : copy.dialogFallbackLabel
+        }
       >
         <button
           type="button"
           className="dialog-close"
-          aria-label="Close project"
+          aria-label={copy.closeProjectAriaLabel}
           onClick={close}
         >
           ×
@@ -146,7 +178,7 @@ export default function PortfolioGallery({
           <>
             <img
               src={selected.image}
-              alt={`${selected.name} enlarged preview`}
+              alt={`${selected.name} ${copy.enlargedPreviewAltSuffix}`}
               onError={(e) => {
                 if (
                   selected.fallbackImage &&
@@ -162,8 +194,11 @@ export default function PortfolioGallery({
             </p>
             <p>{selected.description}</p>
             <div className="dialog-actions">
-              <a className="outline-link" href={`/projects/${selected.slug}/`}>
-                {"{read_case_study}"}
+              <a
+                className="outline-link"
+                href={`${copy.projectsBasePath}/${selected.slug}/`}
+              >
+                {copy.readCaseStudy}
               </a>
               <a
                 className="outline-link secondary"
@@ -171,7 +206,7 @@ export default function PortfolioGallery({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {"{open_live_site ↗}"}
+                {copy.openLiveSite}
               </a>
             </div>
           </>

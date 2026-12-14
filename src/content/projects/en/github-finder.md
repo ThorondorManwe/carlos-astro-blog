@@ -1,5 +1,5 @@
 ---
-layout: ../../layouts/BlogLayout.astro
+layout: ../../../layouts/BlogLayout.astro
 title: 'GitHub Finder'
 pubDate: 2024-09-01
 description: 'A React app for searching GitHub users and exploring profiles, built through Brad Traversy’s React Front to Back course.'

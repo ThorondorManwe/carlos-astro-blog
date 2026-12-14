@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeTitle from "../CodeTitle.astro";
+import ContactForm from "../ContactForm.jsx";
+import { getSiteData } from "../../i18n/translations";
+import type { Locale } from "../../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getSiteData(locale);
+const copy = t.pages.contact;
+
+const contactDetails = [
+  { label: copy.phoneLabel, text: copy.phoneValue, href: null },
+  {
+    label: copy.emailLabel,
+    text: "charlesleimaginant@gmail.com",
+    href: "mailto:charlesleimaginant@gmail.com",
+  },
+  { label: copy.addressLabel, text: t.identity.location, href: null },
+];
+---
+
+<BaseLayout
+  pageTitle={copy.pageTitle}
+  description={copy.description}
+  locale={locale}
+>
+  <section class="page-intro">
+    <CodeTitle>{copy.codeTitle}</CodeTitle>
+    <p>{t.pageIntro}</p>
+  </section>
+
+  <section class="standalone-contact">
+    <ContactForm client:load labels={t.contactForm} />
+  </section>
+
+  <section class="contact-details">
+    {
+      contactDetails.map((item) => (
+        <div>
+          <h2>{`{${item.label}}`}</h2>
+          {item.href ? <a href={item.href}>{item.text}</a> : <p>{item.text}</p>}
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>

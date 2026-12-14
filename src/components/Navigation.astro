@@ -1,15 +1,19 @@
 ---
-import { navLinks } from "../data/site";
+import { getSiteData } from "../i18n/translations";
+import { stripLocalePrefix, type Locale } from "../i18n/utils";
 
 interface Props {
   footer?: boolean;
+  locale?: Locale;
 }
 
-const { footer = false } = Astro.props;
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const { footer = false, locale = "en" } = Astro.props;
+const t = getSiteData(locale);
+const currentPath =
+  stripLocalePrefix(Astro.url.pathname).replace(/\/$/, "") || "/";
 
 function isActive(href: string) {
-  const normalized = href.replace(/\/$/, "") || "/";
+  const normalized = stripLocalePrefix(href).replace(/\/$/, "") || "/";
   if (normalized === "/") {
     return currentPath === "/";
   }
@@ -23,11 +27,13 @@ function isActive(href: string) {
 }
 ---
 
-<nav aria-label={footer ? "Footer navigation" : "Primary navigation"}>
+<nav
+  aria-label={footer ? t.meta.footerNavAriaLabel : t.meta.primaryNavAriaLabel}
+>
   {
-    navLinks.map((item) => {
+    t.navLinks.map((item) => {
       const active = isActive(item.href);
-      const isCta = !footer && item.name === "contact";
+      const isCta = !footer && item.key === "contact";
       const classes = [active ? "active" : "", isCta ? "nav-cta" : ""]
         .filter(Boolean)
         .join(" ");

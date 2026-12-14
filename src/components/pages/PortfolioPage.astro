@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeTitle from "../CodeTitle.astro";
+import ContactSection from "../ContactSection.astro";
+import PortfolioGallery from "../PortfolioGallery.jsx";
+import { getSiteData } from "../../i18n/translations";
+import type { Locale } from "../../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getSiteData(locale);
+const copy = t.pages.portfolio;
+---
+
+<BaseLayout
+  pageTitle={copy.pageTitle}
+  description={copy.description}
+  locale={locale}
+>
+  <section class="page-intro">
+    <CodeTitle>{copy.codeTitle}</CodeTitle>
+    <p>{t.pageIntro}</p>
+  </section>
+
+  <section class="portfolio-page">
+    <PortfolioGallery
+      client:load
+      items={t.portfolioProjects}
+      categories={t.portfolioCategories}
+      labels={t.portfolioGallery}
+    />
+  </section>
+
+  <ContactSection locale={locale} />
+</BaseLayout>

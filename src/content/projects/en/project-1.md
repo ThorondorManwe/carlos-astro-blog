@@ -1,5 +1,5 @@
 ---
-layout: ../../layouts/BlogLayout.astro
+layout: ../../../layouts/BlogLayout.astro
 title: 'PREP 2024'
 pubDate: 2024-09-01
 description: 'Frontend contributions to the preliminary electoral results platform at Instituto Estatal Electoral de Aguascalientes.'

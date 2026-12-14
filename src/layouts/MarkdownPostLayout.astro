@@ -1,7 +1,25 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import { getSiteData, getTagLabel } from "../i18n/translations";
+import { localizePath, type Locale } from "../i18n/utils";
 
-const { frontmatter } = Astro.props;
+interface Props {
+  frontmatter: {
+    title: string;
+    pubDate: Date | string;
+    description: string;
+    author: string;
+    image?: {
+      url: string;
+      alt: string;
+    };
+    tags: string[];
+  };
+  locale?: Locale;
+}
+
+const { frontmatter, locale = "en" } = Astro.props;
+const t = getSiteData(locale);
 const formattedDate =
   frontmatter.pubDate instanceof Date
     ? frontmatter.pubDate.toISOString().slice(0, 10)
@@ -11,20 +29,23 @@ const formattedDate =
 <BaseLayout
   pageTitle={frontmatter.title}
   description={frontmatter.description}
+  locale={locale}
 >
   <header class="article-header">
-    <a class="article-back" href="/blog/">{"<-- _back_to_blog"}</a>
+    <a class="article-back" href={localizePath("/blog/", locale)}>
+      {t.pages.postLayout.backToBlog}
+    </a>
     <h1>{frontmatter.title}</h1>
     <p class="article-description">// {frontmatter.description}</p>
     <div class="article-meta">
-      <span>{`{ published: ${formattedDate} }`}</span>
-      <span>{`{ author: ${frontmatter.author} }`}</span>
+      <span>{`{ ${t.pages.postLayout.publishedLabel}: ${formattedDate} }`}</span>
+      <span>{`{ ${t.pages.postLayout.authorLabel}: ${frontmatter.author} }`}</span>
     </div>
     <div class="blog-meta-tags">
       {
         frontmatter.tags.map((tag: string) => (
-          <a class="retro-tag" href={`/tags/${tag}/`}>
-            #{tag}
+          <a class="retro-tag" href={localizePath(`/tags/${tag}/`, locale)}>
+            #{getTagLabel(tag, locale)}
           </a>
         ))
       }

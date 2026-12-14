@@ -1,31 +1,5 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import CodeTitle from "../components/CodeTitle.astro";
-import ContactSection from "../components/ContactSection.astro";
-import PortfolioGallery from "../components/PortfolioGallery.jsx";
-import {
-  pageIntro,
-  portfolioCategories,
-  portfolioProjects,
-} from "../data/site";
+import PortfolioPage from "../components/pages/PortfolioPage.astro";
 ---
 
-<BaseLayout
-  pageTitle="_portfolio"
-  description="Portfolio projects by Carlos Rangel: PREP 2024, Property Pulse, GitHub Finder, and House Marketplace."
->
-  <section class="page-intro">
-    <CodeTitle>portfolio</CodeTitle>
-    <p>{pageIntro}</p>
-  </section>
-
-  <section class="portfolio-page">
-    <PortfolioGallery
-      client:load
-      items={portfolioProjects}
-      categories={portfolioCategories}
-    />
-  </section>
-
-  <ContactSection />
-</BaseLayout>
+<PortfolioPage locale="en" />

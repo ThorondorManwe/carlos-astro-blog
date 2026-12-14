@@ -1,19 +1,22 @@
 ---
 import { getCollection } from "astro:content";
 import MarkdownProjectLayout from "../../layouts/MarkdownProjectLayout.astro";
+import { getEntryLocale, stripLocaleFromSlug } from "../../i18n/utils";
 
 export async function getStaticPaths() {
-  const projects = await getCollection("projects");
+  const projects = (await getCollection("projects")).filter(
+    (entry) => getEntryLocale(entry.id) === "en",
+  );
   return projects.map((entry) => ({
-    params: { slug: entry.slug },
-    props: { entry },
+    params: { slug: stripLocaleFromSlug(entry.slug) },
+    props: { entry, cleanSlug: stripLocaleFromSlug(entry.slug) },
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, cleanSlug } = Astro.props;
 const { Content } = await entry.render();
 ---
 
-<MarkdownProjectLayout frontmatter={entry.data} slug={entry.slug}>
+<MarkdownProjectLayout frontmatter={entry.data} slug={cleanSlug} locale="en">
   <Content />
 </MarkdownProjectLayout>

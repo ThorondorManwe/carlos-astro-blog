@@ -1,5 +1,5 @@
 ---
-layout: ../../layouts/BlogLayout.astro
+layout: ../../../layouts/BlogLayout.astro
 title: 'House Marketplace'
 pubDate: 2024-09-01
 description: 'A React property marketplace with Firebase, Firestore, protected routes, and Google sign-in, built through Brad Traversy’s React Front to Back course.'

@@ -1,0 +1,151 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeTitle from "../CodeTitle.astro";
+import SectionHeading from "../SectionHeading.astro";
+import Banner from "../Banner.astro";
+import ContactSection from "../ContactSection.astro";
+import RoleRotator from "../RoleRotator.jsx";
+import PortfolioGallery from "../PortfolioGallery.jsx";
+import { cvUrl } from "../../data/site";
+import { getSiteData, getTagLabel } from "../../i18n/translations";
+import {
+  getEntryLocale,
+  localizePath,
+  stripLocaleFromSlug,
+  type Locale,
+} from "../../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getSiteData(locale);
+const copy = t.pages.home;
+
+const allPosts = (await getCollection("posts"))
+  .filter((entry) => getEntryLocale(entry.id) === locale)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const recentPosts = allPosts.slice(0, 3);
+---
+
+<BaseLayout pageTitle={copy.pageTitle} locale={locale}>
+  <section class="hero">
+    <p>{copy.heroEyebrow}</p>
+    <CodeTitle>
+      <RoleRotator client:load roles={t.heroRoles} />
+    </CodeTitle>
+    <a class="down" href="#about" aria-label={copy.exploreAboutAria}>{"==>"}</a>
+  </section>
+
+  <Banner locale={locale} />
+
+  <section class="about-section" id="about">
+    <SectionHeading
+      name={copy.aboutHeading}
+      symbol="{/}"
+      text={copy.aboutHeadingText}
+      locale={locale}
+    />
+    <div class="about-copy">
+      <h3>{copy.aboutCopyHeadline}</h3>
+      <p>{copy.aboutCopyBody}</p>
+      <div class="about-actions">
+        <a class="outline-link" href={localizePath("/about/", locale)}>
+          {copy.readMore}
+        </a>
+        <a
+          class="outline-link secondary"
+          href={cvUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {copy.downloadCv}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-portfolio">
+    <SectionHeading name={copy.portfolioHeading} symbol="(!)" locale={locale} />
+    <PortfolioGallery
+      client:load
+      items={t.portfolioProjects}
+      labels={t.portfolioGallery}
+      home
+    />
+    <div class="section-cta">
+      <a class="outline-link" href={localizePath("/portfolio/", locale)}>
+        {copy.allProjects}
+      </a>
+    </div>
+  </section>
+
+  <section class="home-blog">
+    <SectionHeading
+      name={copy.blogHeading}
+      symbol="{>}"
+      text={copy.blogHeadingText}
+      locale={locale}
+    />
+    <div class="service-table">
+      {
+        recentPosts.map((post) => {
+          const cleanSlug = stripLocaleFromSlug(post.slug);
+          return (
+            <article>
+              <div class="table-title">
+                <span>{`{ ${post.data.pubDate.toISOString().slice(0, 10)} }`}</span>
+                <h3>
+                  <a href={localizePath(`/posts/${cleanSlug}/`, locale)}>
+                    &lt; <em>{post.data.title}</em> &gt;
+                  </a>
+                </h3>
+              </div>
+              <div>
+                <h4>
+                  {copy.byAuthorPrefix}
+                  {post.data.author.toUpperCase()}
+                </h4>
+                <p>{post.data.description}</p>
+                <div class="blog-meta-tags">
+                  {post.data.tags.map((tag) => (
+                    <a
+                      class="retro-tag"
+                      href={localizePath(`/tags/${tag}/`, locale)}
+                    >
+                      #{getTagLabel(tag, locale)}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+    <div class="section-cta">
+      <a class="outline-link" href={localizePath("/blog/", locale)}>
+        {copy.allPosts}
+      </a>
+    </div>
+  </section>
+
+  <section class="home-services">
+    <SectionHeading name={copy.servicesHeading} symbol="{#}" locale={locale} />
+    {
+      t.homeFeaturedServices.map((service) => (
+        <a href={localizePath("/services/", locale)}>
+          <CodeTitle as="h3">{service}</CodeTitle>
+        </a>
+      ))
+    }
+    <a class="outline-link" href={localizePath("/services/", locale)}>
+      {copy.allServices}
+    </a>
+  </section>
+
+  <Banner second locale={locale} />
+  <ContactSection locale={locale} />
+</BaseLayout>

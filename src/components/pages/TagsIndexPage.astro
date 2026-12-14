@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeTitle from "../CodeTitle.astro";
+import { getSiteData, getTagLabel } from "../../i18n/translations";
+import { getEntryLocale, localizePath, type Locale } from "../../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getSiteData(locale);
+const copy = t.pages.tags;
+
+const allPosts = (await getCollection("posts")).filter(
+  (entry) => getEntryLocale(entry.id) === locale,
+);
+const tagCounts = new Map<string, number>();
+
+for (const post of allPosts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+  }
+}
+
+const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout
+  pageTitle={copy.pageTitle}
+  description={copy.description}
+  locale={locale}
+>
+  <section class="page-intro">
+    <CodeTitle>{copy.codeTitle}</CodeTitle>
+    <p>{copy.intro}</p>
+  </section>
+
+  <section class="tags-page">
+    <div class="tags-cloud">
+      {
+        sortedTags.map(([tag, count]) => (
+          <a class="retro-tag" href={localizePath(`/tags/${tag}/`, locale)}>
+            #{getTagLabel(tag, locale)}
+            <span class="tag-count">({count})</span>
+          </a>
+        ))
+      }
+    </div>
+    <div class="section-cta">
+      <a class="outline-link secondary" href={localizePath("/blog/", locale)}>
+        {copy.allPosts}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

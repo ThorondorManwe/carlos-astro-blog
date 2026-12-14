@@ -13,31 +13,48 @@ import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/600.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { getSiteData } from "../i18n/translations";
+import {
+  getLocaleFromUrl,
+  getSwitchLocalePath,
+  type Locale,
+} from "../i18n/utils";
 import "../styles/global.css";
 
 interface Props {
   pageTitle: string;
   description?: string;
+  locale?: Locale;
 }
 
+const detectedLocale = getLocaleFromUrl(Astro.url);
 const {
   pageTitle,
-  description = "Fullstack Developer from Aguascalientes, Mexico. Building enterprise applications, AI integrations, and web projects with JavaScript, React, and TypeScript.",
+  locale = detectedLocale,
+  description = getSiteData(locale).meta.defaultDescription,
 } = Astro.props;
 
+const t = getSiteData(locale);
 const fullTitle = `${pageTitle} — Carlos Rangel Dev`;
 const lineNumbers = Array.from({ length: 240 }, (_, i) => i + 1);
+const siteOrigin = Astro.site ?? Astro.url;
+const enUrl = new URL(getSwitchLocalePath(Astro.url.pathname, "en"), siteOrigin);
+const esUrl = new URL(getSwitchLocalePath(Astro.url.pathname, "es"), siteOrigin);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#11131C" />
     <meta name="description" content={description} />
+    <link rel="alternate" hreflang="en" href={enUrl.href} />
+    <link rel="alternate" hreflang="es" href={esUrl.href} />
+    <link rel="alternate" hreflang="x-default" href={enUrl.href} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === "es" ? "es_MX" : "en_US"} />
     <meta property="og:site_name" content="Carlos Rangel Dev" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -49,16 +66,16 @@ const lineNumbers = Array.from({ length: 240 }, (_, i) => i + 1);
     <ViewTransitions />
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
+    <a class="skip-link" href="#content">{t.meta.skipToContent}</a>
     <aside class="line-numbers" aria-hidden="true">
       {lineNumbers.map((num) => <div>{num}</div>)}
     </aside>
     <div class="site">
-      <Header />
+      <Header locale={locale} />
       <main id="content">
         <slot />
       </main>
-      <Footer />
+      <Footer locale={locale} />
     </div>
     <script>
       import "../scripts/menu.js";

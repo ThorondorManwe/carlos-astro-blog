@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CodeTitle from "../CodeTitle.astro";
+import ContactSection from "../ContactSection.astro";
+import { getSiteData } from "../../i18n/translations";
+import type { Locale } from "../../i18n/utils";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getSiteData(locale);
+const copy = t.pages.services;
+---
+
+<BaseLayout
+  pageTitle={copy.pageTitle}
+  description={copy.description}
+  locale={locale}
+>
+  <section class="page-intro">
+    <CodeTitle>{copy.codeTitle}</CodeTitle>
+    <p>{t.pageIntro}</p>
+  </section>
+
+  <section class="service-table">
+    {
+      t.servicesList.map((name, i) => (
+        <article>
+          <div class="table-title">
+            <span>{`{ 0${i + 1} }`}</span>
+            <h2>
+              &lt; <em>{name}</em> &gt;
+            </h2>
+          </div>
+          <p>{t.serviceCopy}</p>
+        </article>
+      ))
+    }
+  </section>
+
+  <ContactSection locale={locale} />
+</BaseLayout>

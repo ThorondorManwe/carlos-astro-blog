@@ -1,5 +1,6 @@
 ---
-import { intro as defaultIntro } from "../data/site";
+import { getSiteData } from "../i18n/translations";
+import type { Locale } from "../i18n/utils";
 import CyberDivider from "./CyberDivider.astro";
 
 interface Props {
@@ -7,12 +8,14 @@ interface Props {
   symbol?: string;
   text?: string;
   divider?: "module" | "ticks" | "none";
+  locale?: Locale;
 }
 
 const {
   name,
   symbol,
-  text = defaultIntro,
+  locale = "en",
+  text = getSiteData(locale).intro,
   divider = "module",
 } = Astro.props;
 

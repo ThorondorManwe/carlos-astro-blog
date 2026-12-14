@@ -1,18 +1,19 @@
 ---
+import { getSiteData } from "../i18n/translations";
+import type { Locale } from "../i18n/utils";
+
 interface Props {
   second?: boolean;
+  locale?: Locale;
 }
 
-const { second = false } = Astro.props;
+const { second = false, locale = "en" } = Astro.props;
+const t = getSiteData(locale);
 ---
 
 <div
   role="img"
-  aria-label={
-    second
-      ? "Carlos Rangel coding at a dual-monitor dark developer workstation"
-      : "Carlos Rangel at his software engineering desk with dual VS Code monitors"
-  }
+  aria-label={second ? t.meta.bannerSecondaryAlt : t.meta.bannerPrimaryAlt}
   class={`photo-banner ${second ? "second" : ""}`.trim()}
 >
 </div>
