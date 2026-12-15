@@ -43,6 +43,18 @@ export interface PortfolioGalleryLabels {
   projectsBasePath: string;
 }
 
+export interface FeaturedServiceLink {
+  label: string;
+  href: string;
+}
+
+export interface ServiceListItem {
+  name: string;
+  description?: string;
+  href?: string;
+  ctaLabel?: string;
+}
+
 export interface LocalizedSiteData {
   navLinks: (NavItem & { key: string })[];
   meta: {
@@ -78,8 +90,8 @@ export interface LocalizedSiteData {
   serviceCopy: string;
   portfolioCategories: string[];
   portfolioProjects: ProjectItem[];
-  servicesList: string[];
-  homeFeaturedServices: string[];
+  servicesList: (string | ServiceListItem)[];
+  homeFeaturedServices: FeaturedServiceLink[];
   experienceList: ExperienceItem[];
   driveValues: ValueItem[];
   resumeSkills: ValueItem[];
@@ -159,6 +171,11 @@ export interface LocalizedSiteData {
       pageTitle: string;
       description: string;
       codeTitle: string;
+      featuredEyebrow: string;
+      featuredTitle: string;
+      featuredDescription: string;
+      featuredMeta: string;
+      featuredCta: string;
     };
     resume: {
       pageTitle: string;
@@ -272,7 +289,13 @@ export const translations: Record<Locale, LocalizedSiteData> = {
       "...My path into development includes WordPress implementation, React and Next.js interfaces, and enterprise fullstack work. I use AI-assisted programming to investigate unfamiliar code, assess dependencies, and automate recurring tasks with reusable skills. I work with teammates and project leads to clarify requirements and communicate progress.",
     serviceCopy:
       "...I turn requirements into working web functionality, from responsive interfaces and WordPress sites to application features and API integrations. My experience includes client customizations, data fetching, troubleshooting, and maintaining existing applications.",
-    portfolioCategories: ["all projects", "next.js", "react", "full-stack"],
+    portfolioCategories: [
+      "all projects",
+      "wordpress",
+      "next.js",
+      "react",
+      "full-stack",
+    ],
     portfolioProjects: [
       {
         slug: "project-1",
@@ -286,6 +309,17 @@ export const translations: Record<Locale, LocalizedSiteData> = {
         fallbackImage: "/images/prep_portada.webp",
         liveUrl: "https://prep2024.ieeags.mx/ayuntamientos",
         jobplace: "Instituto Estatal Electoral de Aguascalientes",
+      },
+      {
+        slug: "physios",
+        name: "Revista Physios",
+        category: "wordpress",
+        categories: ["wordpress", "full-stack"],
+        description:
+          "Webflow to WordPress CMS migration for a Mexican scientific and academic digital magazine, with ACF, multi-author editorial fields, media transfer, and legacy URL redirects.",
+        image: "/images/physios_portada.png",
+        liveUrl: "https://physios.mx/",
+        jobplace: "Revista Physios (Freelance)",
       },
       {
         slug: "property-pulse",
@@ -321,15 +355,26 @@ export const translations: Record<Locale, LocalizedSiteData> = {
       },
     ],
     servicesList: [
+      {
+        name: "webflow to wordpress migration",
+        description:
+          "...Structured Webflow to WordPress migrations covering responsive design recreation, CMS collections, ACF/custom post types, multi-author editorial models, images, SEO metadata and 301 redirects.",
+        href: "/services/webflow-to-wordpress-migration/",
+        ctaLabel: "{view_migration_service ↗}",
+      },
       "wordpress websites",
       "application maintenance",
       "front-end development",
       "fullstack development",
     ],
     homeFeaturedServices: [
-      "_wordpress implementer",
-      "_front-end developer",
-      "_fullstack developer",
+      {
+        label: "_webflow to wordpress migration",
+        href: "/services/webflow-to-wordpress-migration/",
+      },
+      { label: "_wordpress implementer", href: "/services/" },
+      { label: "_front-end developer", href: "/services/" },
+      { label: "_fullstack developer", href: "/services/" },
     ],
     experienceList: [
       {
@@ -433,6 +478,7 @@ export const translations: Record<Locale, LocalizedSiteData> = {
       categoriesAriaLabel: "Project categories",
       categoryLabels: {
         "all projects": "all projects",
+        wordpress: "wordpress",
         "next.js": "next.js",
         react: "react",
         "full-stack": "full-stack",
@@ -505,7 +551,7 @@ export const translations: Record<Locale, LocalizedSiteData> = {
       portfolio: {
         pageTitle: "_portfolio",
         description:
-          "Portfolio projects by Carlos Rangel: PREP 2024, Property Pulse, GitHub Finder, and House Marketplace.",
+          "Portfolio projects by Carlos Rangel: PREP 2024, Revista Physios, Property Pulse, GitHub Finder, and House Marketplace.",
         codeTitle: "portfolio",
       },
       blog: {
@@ -535,8 +581,15 @@ export const translations: Record<Locale, LocalizedSiteData> = {
       services: {
         pageTitle: "_services",
         description:
-          "WordPress websites, application maintenance, frontend development, and fullstack web development by Carlos Rangel.",
+          "Webflow to WordPress migration, WordPress websites, application maintenance, frontend development, and fullstack web development by Carlos Rangel.",
         codeTitle: "services",
+        featuredEyebrow: "// FEATURED SERVICE // CMS & TECHNICAL SEO",
+        featuredTitle: "Webflow to WordPress Migration",
+        featuredDescription:
+          "Move your pages, CMS collections, articles, images and editorial structure from Webflow to WordPress with ACF, custom post types, URL mapping and 301 redirects.",
+        featuredMeta:
+          "Starting from $150 USD (Essential) · $450 USD (Professional) · $1,250 USD (Advanced CMS) · Custom Enterprise",
+        featuredCta: "{explore_migration_service}",
       },
       resume: {
         pageTitle: "_resume",
@@ -639,7 +692,13 @@ export const translations: Record<Locale, LocalizedSiteData> = {
       "...Mi trayectoria en desarrollo incluye implementación en WordPress, interfaces con React y Next.js, y trabajo fullstack empresarial. Utilizo programación asistida por IA para investigar código desconocido, evaluar dependencias y automatizar tareas recurrentes con habilidades reutilizables. Trabajo con compañeros y líderes de proyecto para aclarar requerimientos y comunicar avances.",
     serviceCopy:
       "...Convierto requerimientos en funcionalidad web real, desde interfaces responsivas y sitios en WordPress hasta módulos de aplicación e integraciones con APIs. Mi experiencia incluye personalizaciones para clientes, consumo de datos, resolución de incidencias y mantenimiento de aplicaciones existentes.",
-    portfolioCategories: ["all projects", "next.js", "react", "full-stack"],
+    portfolioCategories: [
+      "all projects",
+      "wordpress",
+      "next.js",
+      "react",
+      "full-stack",
+    ],
     portfolioProjects: [
       {
         slug: "project-1",
@@ -653,6 +712,17 @@ export const translations: Record<Locale, LocalizedSiteData> = {
         fallbackImage: "/images/prep_portada.webp",
         liveUrl: "https://prep2024.ieeags.mx/ayuntamientos",
         jobplace: "Instituto Estatal Electoral de Aguascalientes",
+      },
+      {
+        slug: "physios",
+        name: "Revista Physios",
+        category: "wordpress",
+        categories: ["wordpress", "full-stack"],
+        description:
+          "Migración CMS de Webflow a WordPress para una revista digital científica y académica mexicana, con ACF, campos editoriales multiautor, imágenes y redirecciones de URLs heredadas.",
+        image: "/images/physios_portada.png",
+        liveUrl: "https://physios.mx/",
+        jobplace: "Revista Physios (Freelance)",
       },
       {
         slug: "property-pulse",
@@ -688,15 +758,26 @@ export const translations: Record<Locale, LocalizedSiteData> = {
       },
     ],
     servicesList: [
+      {
+        name: "migración de webflow a wordpress",
+        description:
+          "...Migraciones estructuradas de Webflow a WordPress que incluyen diseño responsivo, colecciones CMS, ACF/custom post types, modelos editoriales multiautor, imágenes, metadatos SEO y redirecciones 301.",
+        href: "/services/webflow-to-wordpress-migration/",
+        ctaLabel: "{ver_servicio_de_migración ↗}",
+      },
       "sitios web wordpress",
       "mantenimiento de aplicaciones",
       "desarrollo front-end",
       "desarrollo fullstack",
     ],
     homeFeaturedServices: [
-      "_implementador wordpress",
-      "_desarrollador front-end",
-      "_desarrollador fullstack",
+      {
+        label: "_migración webflow a wordpress",
+        href: "/services/webflow-to-wordpress-migration/",
+      },
+      { label: "_implementador wordpress", href: "/services/" },
+      { label: "_desarrollador front-end", href: "/services/" },
+      { label: "_desarrollador fullstack", href: "/services/" },
     ],
     experienceList: [
       {
@@ -800,6 +881,7 @@ export const translations: Record<Locale, LocalizedSiteData> = {
       categoriesAriaLabel: "Categorías de proyectos",
       categoryLabels: {
         "all projects": "todos los proyectos",
+        wordpress: "wordpress",
         "next.js": "next.js",
         react: "react",
         "full-stack": "full-stack",
@@ -872,7 +954,7 @@ export const translations: Record<Locale, LocalizedSiteData> = {
       portfolio: {
         pageTitle: "_portafolio",
         description:
-          "Proyectos de portafolio de Carlos Rangel: PREP 2024, Property Pulse, GitHub Finder y House Marketplace.",
+          "Proyectos de portafolio de Carlos Rangel: PREP 2024, Revista Physios, Property Pulse, GitHub Finder y House Marketplace.",
         codeTitle: "portafolio",
       },
       blog: {
@@ -902,8 +984,15 @@ export const translations: Record<Locale, LocalizedSiteData> = {
       services: {
         pageTitle: "_servicios",
         description:
-          "Sitios web en WordPress, mantenimiento de aplicaciones, desarrollo frontend y desarrollo web fullstack por Carlos Rangel.",
+          "Migración de Webflow a WordPress, sitios web en WordPress, mantenimiento de aplicaciones, desarrollo frontend y desarrollo web fullstack por Carlos Rangel.",
         codeTitle: "servicios",
+        featuredEyebrow: "// SERVICIO DESTACADO // CMS Y SEO TÉCNICO",
+        featuredTitle: "Migración de Webflow a WordPress",
+        featuredDescription:
+          "Traslada tus páginas, colecciones CMS, artículos, imágenes y estructura editorial de Webflow a WordPress con ACF, custom post types, mapeo de URLs y redirecciones 301.",
+        featuredMeta:
+          "Desde $150 USD (Esencial) · $450 USD (Profesional) · $1,250 USD (CMS Avanzada) · Empresarial a medida",
+        featuredCta: "{ver_servicio_de_migración}",
       },
       resume: {
         pageTitle: "_cv",

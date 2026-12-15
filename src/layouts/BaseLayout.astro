@@ -63,6 +63,7 @@ const esUrl = new URL(getSwitchLocalePath(Astro.url.pathname, "es"), siteOrigin)
     <meta name="twitter:description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
+    <slot name="head" />
     <ViewTransitions />
   </head>
   <body>

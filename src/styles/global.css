@@ -107,6 +107,7 @@ em {
 
 .site > main {
   flex: 1;
+  min-width: 0;
 }
 
 .line-numbers {

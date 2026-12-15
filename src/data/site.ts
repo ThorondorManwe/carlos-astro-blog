@@ -101,6 +101,7 @@ export const serviceCopy =
 
 export const portfolioCategories = [
   "all projects",
+  "wordpress",
   "next.js",
   "react",
   "full-stack",
@@ -118,6 +119,17 @@ export const portfolioProjects: ProjectItem[] = [
     fallbackImage: "/images/prep_portada.webp",
     liveUrl: "https://prep2024.ieeags.mx/ayuntamientos",
     jobplace: "Instituto Estatal Electoral de Aguascalientes",
+  },
+  {
+    slug: "physios",
+    name: "Revista Physios",
+    category: "wordpress",
+    categories: ["wordpress", "full-stack"],
+    description:
+      "Webflow to WordPress CMS migration for a Mexican scientific and academic digital magazine, with ACF, multi-author editorial fields, media transfer, and legacy URL redirects.",
+    image: "/images/physios_portada.png",
+    liveUrl: "https://physios.mx/",
+    jobplace: "Revista Physios (Freelance)",
   },
   {
     slug: "property-pulse",

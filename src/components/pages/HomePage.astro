@@ -136,8 +136,8 @@ const recentPosts = allPosts.slice(0, 3);
     <SectionHeading name={copy.servicesHeading} symbol="{#}" locale={locale} />
     {
       t.homeFeaturedServices.map((service) => (
-        <a href={localizePath("/services/", locale)}>
-          <CodeTitle as="h3">{service}</CodeTitle>
+        <a href={localizePath(service.href, locale)}>
+          <CodeTitle as="h3">{service.label}</CodeTitle>
         </a>
       ))
     }

@@ -3,7 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import CodeTitle from "../CodeTitle.astro";
 import ContactSection from "../ContactSection.astro";
 import { getSiteData } from "../../i18n/translations";
-import type { Locale } from "../../i18n/utils";
+import { localizePath, type Locale } from "../../i18n/utils";
+import "../../styles/service-migration.css";
 
 interface Props {
   locale: Locale;
@@ -12,6 +13,10 @@ interface Props {
 const { locale } = Astro.props;
 const t = getSiteData(locale);
 const copy = t.pages.services;
+const migrationHref = localizePath(
+  "/services/webflow-to-wordpress-migration/",
+  locale
+);
 ---
 
 <BaseLayout
@@ -24,19 +29,59 @@ const copy = t.pages.services;
     <p>{t.pageIntro}</p>
   </section>
 
+  <section class="featured-service-spotlight">
+    <article class="cyber-card featured-service-card">
+      <div>
+        <div class="cyber-card-meta">
+          <span class="cyber-card-cat">{copy.featuredEyebrow}</span>
+        </div>
+        <h2>{copy.featuredTitle}</h2>
+        <p>{copy.featuredDescription}</p>
+        <p class="featured-service-meta">{copy.featuredMeta}</p>
+      </div>
+      <div class="featured-service-actions">
+        <a class="outline-link" href={migrationHref}>
+          {copy.featuredCta}
+        </a>
+      </div>
+    </article>
+  </section>
+
   <section class="service-table">
     {
-      t.servicesList.map((name, i) => (
-        <article>
-          <div class="table-title">
-            <span>{`{ 0${i + 1} }`}</span>
-            <h2>
-              &lt; <em>{name}</em> &gt;
-            </h2>
-          </div>
-          <p>{t.serviceCopy}</p>
-        </article>
-      ))
+      t.servicesList.map((entry, i) => {
+        const item =
+          typeof entry === "string"
+            ? { name: entry, description: t.serviceCopy }
+            : entry;
+        const itemHref = item.href ? localizePath(item.href, locale) : null;
+        return (
+          <article>
+            <div class="table-title">
+              <span>{`{ 0${i + 1} }`}</span>
+              <h2>
+                {itemHref ? (
+                  <a href={itemHref}>
+                    &lt; <em>{item.name}</em> &gt;
+                  </a>
+                ) : (
+                  <>
+                    &lt; <em>{item.name}</em> &gt;
+                  </>
+                )}
+              </h2>
+            </div>
+            <div>
+              <p>{item.description ?? t.serviceCopy}</p>
+              {itemHref && item.ctaLabel && (
+                <a class="service-table-cta" href={itemHref}>
+                  {item.ctaLabel}
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })
     }
   </section>
 

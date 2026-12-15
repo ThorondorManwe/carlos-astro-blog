@@ -4,6 +4,7 @@ const defaultLabels = {
   categoriesAriaLabel: "Project categories",
   categoryLabels: {
     "all projects": "all projects",
+    wordpress: "wordpress",
     "next.js": "next.js",
     react: "react",
     "full-stack": "full-stack",

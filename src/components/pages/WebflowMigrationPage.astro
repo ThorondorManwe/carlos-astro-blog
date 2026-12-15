@@ -1,0 +1,602 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../SectionHeading.astro";
+import MigrationInquiryForm from "../MigrationInquiryForm.jsx";
+import {
+  CONTACT_EMAIL,
+  getWebflowMigrationData,
+} from "../../data/webflowMigration";
+import { localizePath, type Locale } from "../../i18n/utils";
+import "../../styles/service-migration.css";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const data = getWebflowMigrationData(locale);
+
+const siteOrigin = Astro.site ?? Astro.url;
+const pageUrl = new URL(
+  localizePath("/services/webflow-to-wordpress-migration/", locale),
+  siteOrigin
+).href;
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: data.meta.serviceSchemaName,
+    serviceType: data.meta.serviceSchemaType,
+    description: data.meta.description,
+    url: pageUrl,
+    provider: {
+      "@type": "Person",
+      name: "Carlos Rangel",
+      url: new URL("/", siteOrigin).href,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: data.faq.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  pageTitle={data.meta.pageTitle}
+  description={data.meta.description}
+  locale={locale}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  />
+
+  <section class="migration-hero">
+    <div class="migration-container">
+      <a class="article-back" href={localizePath("/services/", locale)}>
+        {data.meta.backToServices}
+      </a>
+      <p class="migration-eyebrow">{data.hero.eyebrow}</p>
+      <h1 class="migration-h1">{data.hero.h1}</h1>
+      <p class="migration-hero-headline">{data.hero.headline}</p>
+      <p class="migration-hero-copy">{data.hero.supportingCopy}</p>
+
+      <div class="migration-hero-actions">
+        <a class="outline-link" href="#request-quote">
+          {data.hero.primaryCta}
+        </a>
+        <a class="outline-link secondary" href="#physios-case-study">
+          {data.hero.secondaryCta}
+        </a>
+      </div>
+
+      <ul class="migration-trust-chips" aria-label="Service highlights">
+        {
+          data.hero.trustChips.map((chip) => (
+            <li class="retro-badge learning">{chip}</li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="migration-section" id="who-its-for">
+    <div class="migration-container">
+      <SectionHeading
+        name={data.audience.heading}
+        symbol="{/}"
+        text={data.audience.intro}
+        locale={locale}
+      />
+
+      <div class="migration-audience-grid">
+        {
+          data.audience.items.map((item) => (
+            <article class="cyber-card migration-audience-card">
+              <div class="cyber-card-meta">
+                <span>{`PROFILE // ${item.code}`}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="migration-section" id="scope">
+    <div class="migration-container">
+      <SectionHeading
+        name={data.scope.heading}
+        symbol="{>}"
+        text={data.scope.intro}
+        locale={locale}
+      />
+
+      <div class="migration-scope-grid">
+        <article class="cyber-card migration-scope-card">
+          <div class="cyber-card-meta">
+            <span class="cyber-card-cat">{data.scope.includedTag}</span>
+          </div>
+          <h3>{data.scope.includedTitle}</h3>
+          <ul class="facts-list migration-checklist">
+            {data.scope.includedItems.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+
+        <article class="cyber-card migration-scope-card migration-boundaries-card">
+          <div class="cyber-card-meta">
+            <span class="migration-warn-tag">{data.scope.boundariesTag}</span>
+          </div>
+          <h3>{data.scope.boundariesTitle}</h3>
+          <ul class="facts-list migration-boundaries-list">
+            {data.scope.boundariesItems.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="migration-section" id="why-me">
+    <div class="migration-container">
+      <SectionHeading
+        name={data.whyMe.heading}
+        symbol="{#}"
+        text={data.whyMe.intro}
+        locale={locale}
+      />
+
+      <div class="value-grid">
+        {
+          data.whyMe.pillars.map((pillar) => (
+            <article>
+              <div class="symbol">{pillar.symbol}</div>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="migration-section" id="physios-case-study">
+    <div class="migration-container">
+      <SectionHeading
+        name={data.caseStudy.heading}
+        symbol="(!)"
+        text={data.caseStudy.intro}
+        locale={locale}
+      />
+
+      <article class="cyber-card migration-case-card">
+        <div class="migration-case-header">
+          <div>
+            <div class="cyber-card-meta">
+              <span class="cyber-card-cat">{data.caseStudy.projectLabel}</span>
+            </div>
+            <h3>{data.caseStudy.projectTitle}</h3>
+            <p class="migration-case-client">{data.caseStudy.clientLine}</p>
+          </div>
+          <div class="migration-case-meta-grid">
+            <div>
+              <span class="migration-meta-label">
+                {data.caseStudy.periodLabel}
+              </span>
+              <strong>{data.caseStudy.periodValue}</strong>
+            </div>
+            <div>
+              <span class="migration-meta-label">
+                {data.caseStudy.industryLabel}
+              </span>
+              <strong>{data.caseStudy.industryValue}</strong>
+            </div>
+          </div>
+        </div>
+
+        <span class="cyber-dash" aria-hidden="true"></span>
+
+        <figure class="migration-case-preview">
+          <img
+            src="/images/physios_portada.png"
+            alt={data.caseStudy.previewAlt}
+            loading="lazy"
+          />
+        </figure>
+
+        <p class="migration-case-narrative">{data.caseStudy.narrative}</p>
+
+        <div class="migration-case-columns">
+          <div>
+            <h4 class="migration-sublabel">{data.caseStudy.approachTitle}</h4>
+            <ul class="facts-list">
+              {data.caseStudy.approachPoints.map((point) => <li>{point}</li>)}
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="migration-sublabel">{data.caseStudy.schemaTitle}</h4>
+            <p class="migration-schema-note">{data.caseStudy.schemaNote}</p>
+            <div class="migration-schema-chips">
+              {
+                data.caseStudy.schemaFields.map((field) => (
+                  <span class="migration-schema-chip">{field}</span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="migration-flow-block"
+          role="region"
+          aria-label={data.caseStudy.diagramAriaLabel}
+        >
+          <h4 class="migration-sublabel">{data.caseStudy.diagramTitle}</h4>
+          <ol class="migration-flow-grid">
+            {
+              data.caseStudy.diagramSteps.map((step, index) => (
+                <li class="migration-flow-node">
+                  <span class="migration-flow-code">{`{ ${step.code} }`}</span>
+                  <strong>{step.title}</strong>
+                  <p>{step.detail}</p>
+                  {index < data.caseStudy.diagramSteps.length - 1 && (
+                    <span class="migration-flow-arrow" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="20"
+                        height="20"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        focusable="false"
+                      >
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
+                  )}
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <div class="migration-case-skills">
+          <h4 class="migration-sublabel">{data.caseStudy.skillsTitle}</h4>
+          <div class="retro-badges">
+            {
+              data.caseStudy.skills.map((skill) => (
+                <span class="retro-badge">{skill}</span>
+              ))
+            }
+          </div>
+        </div>
+
+        <p class="migration-case-disclaimer">
+          {data.caseStudy.scopeDisclaimer}
+        </p>
+
+        <div class="migration-case-actions">
+          <a
+            class="outline-link secondary"
+            href={data.caseStudy.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {data.caseStudy.liveLinkLabel}
+          </a>
+          <a
+            class="migration-inline-link"
+            href={localizePath("/projects/physios/", locale)}
+          >
+            {data.caseStudy.portfolioLinkLabel}
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="migration-section migration-section-flush" id="process">
+    <div class="migration-container">
+      <SectionHeading
+        name={data.process.heading}
+        symbol="{=}"
+        text={data.process.intro}
+        locale={locale}
+      />
+    </div>
+
+    <div class="service-table migration-process-table">
+      {
+        data.process.steps.map((step) => (
+          <article>
+            <div class="table-title">
+              <span>{`{ ${step.number} }`}</span>
+              <h3>
+                &lt; <em>{step.title}</em> &gt;
+              </h3>
+            </div>
+            <p>{step.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="migration-section" id="pricing">
+    <div class="migration-container">
+      <SectionHeading
+        name={data.pricing.heading}
+        symbol="{$}"
+        text={data.pricing.intro}
+        locale={locale}
+      />
+
+      <div class="migration-pricing-grid">
+        {
+          data.pricing.packages.map((pkg) => (
+            <article
+              class={`cyber-card migration-tier-card ${
+                pkg.featured ? "is-featured" : ""
+              }`.trim()}
+            >
+              <div class="cyber-card-meta">
+                <span>{pkg.tierLabel}</span>
+                {pkg.featuredBadge && (
+                  <span class="migration-popular-badge">
+                    {pkg.featuredBadge}
+                  </span>
+                )}
+              </div>
+
+              <h3>{pkg.name}</h3>
+
+              <div class="migration-price-block">
+                <span class="migration-price-label">
+                  {data.pricing.startingLabel}
+                </span>
+                <p class="migration-price-value">{pkg.startingPrice}</p>
+                <span class="migration-delivery">
+                  {data.pricing.deliveryLabel}: {pkg.delivery}
+                </span>
+              </div>
+
+              <p class="migration-tier-summary">{pkg.summary}</p>
+
+              <dl class="migration-tier-limits">
+                {pkg.highlights.map((row) => (
+                  <div>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <h4 class="migration-sublabel">{data.pricing.includedHeading}</h4>
+              <ul class="facts-list migration-tier-list">
+                {pkg.inclusions.map((inc) => <li>{inc}</li>)}
+              </ul>
+
+              <div class="migration-tier-cta">
+                <button
+                  type="button"
+                  class={`outline-link ${
+                    pkg.featured ? "" : "secondary"
+                  } js-select-package`.trim()}
+                  data-package={pkg.id}
+                >
+                  {pkg.ctaLabel}
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <article class="cyber-card migration-enterprise-card">
+        <div class="migration-enterprise-body">
+          <span class="cyber-card-cat">{data.pricing.enterprise.badge}</span>
+          <h3>{data.pricing.enterprise.title}</h3>
+          <p class="migration-enterprise-price">
+            {data.pricing.enterprise.priceRange}
+          </p>
+          <p>{data.pricing.enterprise.description}</p>
+          <p class="migration-enterprise-note">
+            {data.pricing.enterprise.physiosNote}
+          </p>
+        </div>
+        <div class="migration-enterprise-action">
+          <button
+            type="button"
+            class="outline-link js-select-package"
+            data-package="custom"
+          >
+            {data.pricing.enterprise.ctaLabel}
+          </button>
+        </div>
+      </article>
+
+      <div class="migration-pricing-qualifiers">
+        <p>{data.pricing.qualifiersNote}</p>
+      </div>
+
+      <div class="migration-extras-section">
+        <SectionHeading
+          name={data.pricing.extrasHeading}
+          symbol="{+}"
+          text={data.pricing.extrasIntro}
+          divider="ticks"
+          locale={locale}
+        />
+
+        <div class="migration-extras-wrap">
+          <table class="migration-extras-table">
+            <thead>
+              <tr>
+                <th scope="col">{data.pricing.extrasColumns.extra}</th>
+                <th scope="col">{data.pricing.extrasColumns.scope}</th>
+                <th scope="col">{data.pricing.extrasColumns.price}</th>
+                <th scope="col">{data.pricing.extrasColumns.time}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                data.pricing.extras.map((extra) => (
+                  <tr>
+                    <td>
+                      <strong>{extra.title}</strong>
+                      <span
+                        class={`migration-extra-tag ${
+                          extra.tier === "optional" ? "is-optional" : ""
+                        }`.trim()}
+                      >
+                        {extra.tier === "primary"
+                          ? data.pricing.extrasPrimaryLabel
+                          : data.pricing.extrasOptionalLabel}
+                      </span>
+                    </td>
+                    <td data-label={data.pricing.extrasColumns.scope}>
+                      {extra.scope}
+                    </td>
+                    <td
+                      class="migration-extra-price"
+                      data-label={data.pricing.extrasColumns.price}
+                    >
+                      {extra.price}
+                    </td>
+                    <td
+                      class="migration-extra-time"
+                      data-label={data.pricing.extrasColumns.time}
+                    >
+                      {extra.time}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <p class="migration-extras-disclaimer">
+          {data.pricing.extrasDisclaimer}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="migration-section" id="faq">
+    <div class="migration-container">
+      <SectionHeading
+        name={data.faq.heading}
+        symbol="{?}"
+        text={data.faq.intro}
+        locale={locale}
+      />
+
+      <div class="migration-faq-list">
+        {
+          data.faq.items.map((item) => (
+            <details class="cyber-card migration-faq-item">
+              <summary>
+                <span>{item.question}</span>
+                <span class="migration-faq-toggle" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <div class="migration-faq-answer">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="migration-section" id="request-quote">
+    <div class="migration-container">
+      <SectionHeading
+        name={data.form.sectionHeading}
+        symbol="{*}"
+        text={data.form.sectionIntro}
+        divider="ticks"
+        locale={locale}
+      />
+
+      <MigrationInquiryForm
+        client:load
+        labels={data.form}
+        contactEmail={CONTACT_EMAIL}
+      />
+
+      <details class="cyber-card migration-onboarding">
+        <summary>
+          <span>{data.onboarding.toggleLabel}</span>
+          <span class="migration-faq-toggle" aria-hidden="true">+</span>
+        </summary>
+        <div class="migration-onboarding-body">
+          <p>{data.onboarding.intro}</p>
+          <ul class="facts-list">
+            {data.onboarding.items.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="migration-onboarding-closing">
+            {data.onboarding.closingNote}
+          </p>
+        </div>
+      </details>
+
+      <nav
+        class="migration-related-links"
+        aria-label={data.internalLinks.heading}
+      >
+        <span class="migration-sublabel">{data.internalLinks.heading}</span>
+        <div class="migration-related-actions">
+          <a href={localizePath("/services/", locale)}>
+            {data.internalLinks.servicesLabel}
+          </a>
+          <a href={localizePath("/portfolio/", locale)}>
+            {data.internalLinks.portfolioLabel}
+          </a>
+          <a href={localizePath("/contact/", locale)}>
+            {data.internalLinks.contactLabel}
+          </a>
+        </div>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initMigrationPackageButtons() {
+    document.querySelectorAll(".js-select-package").forEach((button) => {
+      button.addEventListener("click", () => {
+        const packageId = button.getAttribute("data-package");
+        if (packageId) {
+          window.dispatchEvent(
+            new CustomEvent("select-migration-package", {
+              detail: { packageId },
+            })
+          );
+        }
+        const formSection = document.getElementById("request-quote");
+        if (formSection) {
+          formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", initMigrationPackageButtons);
+</script>
